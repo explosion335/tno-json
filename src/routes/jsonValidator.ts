@@ -18,4 +18,8 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res) => {
   res.send("Enpoint working as expected/");
 });
 
+router.get('/', (req, res) => {
+  res.send('Hello World!222')
+})
+
 export default router;

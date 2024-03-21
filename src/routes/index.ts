@@ -1,1 +1,1 @@
-export { default as jsonValidator } from "./jsonValidator";
+export { router as jsonValidator } from "./jsonValidator";

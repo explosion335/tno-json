@@ -1,4 +1,4 @@
-class ValdationRequstAPIModel {
+export class ValidationRequestAPIModel {
   JSONDocument: JSON;
   JSONSchema: [JSON];
   BusinessRules: [JSON];
@@ -6,7 +6,6 @@ class ValdationRequstAPIModel {
   constructor(document:JSON, schemas: [JSON], rules: [JSON]){
     this.JSONDocument = document;
     this.JSONSchema = schemas;
-    this.BusinessRules  = rules;
+    this.BusinessRules = rules;
   }
-
 }

@@ -1,11 +1,11 @@
 // Import Request from express
 import { Request, Router } from "express";
 
-// Import ValdationRequstAPIModel from the appropriate directory
-import { ValdationRequstAPIModel } from "../ApiModels/ValdationRequstAPIModel";
+import { ValidationRequestAPIModel } from "../ApiModels/ValidationRequestAPIModel";
+
 export const router = Router();
 
-router.post('/', (req: Request<ValdationRequstAPIModel>, res) => {
+router.post('/', (req: Request<ValidationRequestAPIModel>, res) => {
   const {file, schemas, rules} = req.body;
   try {
     JSON.parse(file);

@@ -1,6 +1,4 @@
-// Import Request from express
 import { Request, Router } from "express";
-
 import { ValidationRequestAPIModel } from "../ApiModels/ValidationRequestAPIModel";
 
 export const router = Router();
@@ -19,3 +17,5 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res) => {
   // send answer back if all went to plan
   res.send("Enpoint working as expected/");
 });
+
+export default router;

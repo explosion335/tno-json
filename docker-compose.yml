@@ -6,7 +6,7 @@ services:
       target: dev
     volumes:
       - .:/src
-    command: npx ts-node src/index.ts
+    command: npx ts-node src/app.ts
     ports:
       - "3000:3000"
     environment:

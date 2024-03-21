@@ -3,15 +3,19 @@ import Ajv from "ajv";
 
 const ajv = new Ajv();
 
-class defaultValidator implements Validator {
-    validate(object: JSON, schema?: JSON | undefined): JSON | boolean{
+export class defaultValidator implements Validator {
+    validate(object: JSON, schema?: JSON | undefined): JSON | undefined {
+        console.log(object);
+        console.log(schema);
         if (schema) {
             const validate = ajv.compile(schema);
             const res = validate(object);
+            console.log(res);
             if (res) {
-                return true;
+                return undefined;
             } else {
-                return false;
+                console.log(validate.errors)
+                return undefined;
             }
         }
     }

@@ -1,5 +1,8 @@
+// Import Request from express
 import { Request, Router } from "express";
 
+// Import ValdationRequstAPIModel from the appropriate directory
+import { ValdationRequstAPIModel } from "../ApiModels/ValdationRequstAPIModel";
 export const router = Router();
 
 router.post('/', (req: Request<ValdationRequstAPIModel>, res) => {

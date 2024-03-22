@@ -1,3 +1,4 @@
+import { keywordError } from "ajv/dist/compile/errors";
 import { Validator } from "./validatorInterface";
 import Ajv from "ajv";
 
@@ -18,13 +19,14 @@ export class defaultValidator implements Validator {
      */
     validate(object: JSON, schema?: JSON | undefined): JSON | undefined {
         if (schema) {
-            const validate = ajv.compile(schema);                              //Compiling schema so we can use it for validation
+            const validate = ajv.compile(schema);                              //Compiling schema so we can use it for validation.
             const res = validate(object);                                      //Validating the contents of the JSON file against the schema.
             if (res) {
                 return undefined;
             } else {
-                console.log(validate.errors)
-                return undefined;
+                const errorJSONString = JSON.stringify(validate.errors);       //Turn AJV ErrorObject into JSON string.
+                const errorJSONObj = JSON.parse(errorJSONString);              //Parse JSON string to make JSON object.
+                return errorJSONObj;                                           //Return JSON object.
             }
         }
     }

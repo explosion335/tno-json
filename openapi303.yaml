@@ -1,10 +1,10 @@
-openapi: 3.1.0
+openapi: '3.0.3'
 info:
   title: JSON Validation API
   description: An API for validating JSON files against syntax, schema, and business rules.
   version: 1.0.0
 servers:
-  - url: https://example.com/
+  - url: http://localhost:3000
 paths:
   /validate:
     post:
@@ -42,18 +42,15 @@ paths:
                   syntax_result:
                     type: object
                     description: Tells whether the syntax is valid, if not then return warnings or errors
-                    examples:
-                      - value: {"valid": true}
+                    example: {"valid": true}
                   schema_result:
                     type: object
                     description: Tells whether the schema is valid, if not then return warnings or errors
-                    examples:
-                      - value: {"valid": false, "errors": ["Missing required field 'id'"]}
+                    example: {"valid": false, "errors": ["Missing required field 'id'"]}
                   business_rules_result:
                     type: object
                     description: Tells whether the business rules are valid, if not then return warnings or errors
-                    examples:
-                      - value: {"valid": true}
+                    example: {"valid": true}
         '400':
           description: Bad request
           content:
@@ -64,8 +61,7 @@ paths:
                   error:
                     type: string
                     description: Invalid request parameters
-                    examples:
-                      - value: Invalid request parameters
+                    example: Invalid request parameters
         '500':
           description: Internal server error
           content:
@@ -76,8 +72,7 @@ paths:
                   error:
                     type: string
                     description: Internal server error
-                    examples:
-                      - value: Internal server error
+                    example: Internal server error
         '504':
           description: Gateway Timeout
           content:
@@ -88,5 +83,4 @@ paths:
                   error:
                     type: string
                     description: The server timed out waiting for the request (60s)
-                    examples:
-                      - value: Gateway Timeout
+                    example: Gateway Timeout

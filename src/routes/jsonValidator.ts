@@ -1,6 +1,6 @@
 import { Request, Response, Router } from "express";
 import { ValidationRequestAPIModel } from "../ApiModels/ValidationRequestAPIModel";
-import { JsonSyntaxValidator } from "../routes/JsonSyntaxValidator";
+import { JsonSyntaxValidator } from "../Validators/JsonSyntaxValidator";
 
 export const router = Router();
 

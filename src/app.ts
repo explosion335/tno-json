@@ -8,7 +8,7 @@ app.use(express.urlencoded({
 }));
 app.use(express.json());
 
-app.use(jsonValidator);
+app.use("/validate", jsonValidator);
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Express + TypeScript Server");

@@ -5,5 +5,5 @@
  * which returns a JSON object that represents validation results.
  */
 export interface Validator {
-    validate(object: JSON, schema?: JSON): JSON | undefined
+    validate(object: JSON, schema?: JSON): JSON
 }

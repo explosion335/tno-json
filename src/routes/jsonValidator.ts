@@ -1,8 +1,11 @@
 import { Request, Response, Router } from "express";
 import { ValidationRequestAPIModel } from "../ApiModels/ValidationRequestAPIModel";
-import { JsonSyntaxValidator } from "../Validators/JsonSyntaxValidator";
+import { JsonSyntaxValidator } from "../validator/jsonSyntaxValidator";
+import { ajvValidator } from "../validator/ajvValidator";
 
 export const router = Router();
+
+const ajv = new ajvValidator();
 
 router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   const { file, schemas, rules } = req.body;
@@ -17,7 +20,7 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
     return res.status(400).send("Request body is not well formed");
   }
 
-  // Proceed with further processing
+  // ajv.validate(file);
 
   res.send("Endpoint working as expected");
 });

@@ -7,7 +7,12 @@ dotenv.config();
 const app: Express = express();
 const port = process.env.PORT || 3000;
 
-app.use('/validateJson', jsonValidator);
+app.use(express.urlencoded({
+  extended: true
+}));
+// app.use(express.json());
+
+app.use('/validate', jsonValidator);
 
 app.get('/', (req: Request, res: Response) => {
   res.send('This is app.ts');

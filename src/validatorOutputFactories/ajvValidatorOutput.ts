@@ -1,6 +1,8 @@
 import { ErrorObject } from "ajv";
 import { validatorOutputFactoryInterface } from "./validatorOutputFactoryInterface";
 
+export const VALID_OBJECT = JSON.parse(JSON.stringify("Valid object"));
+
 /**
  * ajvValidatorOutput class. 
  * Used to convert the output of a Ajv 
@@ -15,9 +17,9 @@ export class ajvValidatorOutput implements validatorOutputFactoryInterface {
      */
     convert(output: ErrorObject<string, Record<string, any>, unknown>[] | null | undefined, valid: boolean) {
         if (valid) {
-            return JSON.parse(JSON.stringify("Valid object"));
+            return VALID_OBJECT;
         } else {
-            return JSON.parse(JSON.stringify(output));
+            return JSON.parse(JSON.stringify(output || null));
         }
     }
 }

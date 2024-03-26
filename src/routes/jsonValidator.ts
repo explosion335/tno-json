@@ -10,7 +10,6 @@ const ajv = new ajvValidator();
 router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   const { file, schemas, rules } = req.body;
 
-  console.log(req.body);
   console.log(file, schemas, rules);
 
   // Validate JSON syntax

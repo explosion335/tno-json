@@ -25,7 +25,6 @@ describe("Ajv validator output tests", () => {
 
   test("([], false) arguments", () => {
     const output = factory.convert([], false);
-    console.log(output);
     expect(output).toStrictEqual([]);
   });
 

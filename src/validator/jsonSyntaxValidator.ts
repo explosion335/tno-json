@@ -1,11 +1,9 @@
 export class JsonSyntaxValidator {
-    static validateJsonSyntax(jsonString: string): boolean {
-      try {
-        JSON.parse(jsonString);
-        return true;
-      } catch (error) {
-        return false;
-      }
+  static validateJsonSyntax(jsonObject: any): boolean {
+    try {
+      return (typeof jsonObject === 'object' && jsonObject !== null) ? true : false;
+    } catch (error) {
+      return false;
     }
   }
-  
+}

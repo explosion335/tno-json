@@ -19,9 +19,7 @@ paths:
               type: object
               properties:
                 file:
-                  type: array
-                  items:
-                    type: object
+                  type: object
                   description: JSON object(s) to be validated.
                 schemas:
                   type: array

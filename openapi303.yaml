@@ -18,19 +18,25 @@ paths:
             schema:
               type: object
               properties:
-                JSONDocument:
-                  type: object
-                  description: JSON object to be validated.
-                JSONSchema:
-                  type: object
-                  description: JSON Schema for validation.
-                BusinessRules:
-                  type: object
+                file:
+                  type: array
+                  items:
+                    type: object
+                  description: JSON object(s) to be validated.
+                schemas:
+                  type: array
+                  items:
+                    type: object
+                  description: JSON Schema(s) for validation.
+                rules:
+                  type: array
+                  items:
+                    type: object
                   description: Business Rules for validation.
               required:
-                - JSONDocument
-                - JSONSchema
-                - BusinessRules
+                - file
+                - schemas
+                - rules
       responses:
         '200':
           description: Validation results
@@ -39,48 +45,36 @@ paths:
               schema:
                 type: object
                 properties:
-                  syntax_result:
+                  validationResult:
                     type: object
-                    description: Tells whether the syntax is valid, if not then return warnings or errors
-                    example: {"valid": true}
-                  schema_result:
-                    type: object
-                    description: Tells whether the schema is valid, if not then return warnings or errors
-                    example: {"valid": false, "errors": ["Missing required field 'id'"]}
-                  business_rules_result:
-                    type: object
-                    description: Tells whether the business rules are valid, if not then return warnings or errors
+                    description: A JSON object containing the validation results.
                     example: {"valid": true}
         '400':
           description: Bad request
           content:
-            application/json:
+            text/html:
               schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    description: Invalid request parameters
-                    example: Invalid request parameters
-        '500':
-          description: Internal server error
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    description: Internal server error
-                    example: Internal server error
-        '504':
-          description: Gateway Timeout
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    description: The server timed out waiting for the request (60s)
-                    example: Gateway Timeout
+                type: string
+                example: Request body is not well formed
+        # '500':
+        #   description: Internal server error
+        #   content:
+        #     application/json:
+        #       schema:
+        #         type: object
+        #         properties:
+        #           error:
+        #             type: string
+        #             description: Internal server error
+        #             example: Internal server error
+        # '504':
+        #   description: Gateway Timeout
+        #   content:
+        #     application/json:
+        #       schema:
+        #         type: object
+        #         properties:
+        #           error:
+        #             type: string
+        #             description: The server timed out waiting for the request (60s)
+        #             example: Gateway Timeout

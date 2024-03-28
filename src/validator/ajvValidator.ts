@@ -2,7 +2,10 @@ import { ajvValidatorOutput } from "../validatorOutputFactories/ajvValidatorOutp
 import { Validator } from "./validatorInterface";
 import Ajv from "ajv";
 
-const ajv = new Ajv({strict: "log"});
+const ajv = new Ajv({
+    strict: "log",
+    allErrors: true
+});
 const outputFactory = new ajvValidatorOutput();
 
 // A class that houses the function we use to validate JSON files

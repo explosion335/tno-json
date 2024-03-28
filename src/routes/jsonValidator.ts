@@ -20,7 +20,7 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   }
 
   // ajv.validate(file);
-
+  
   res.send("Endpoint working as expected");
 });
 

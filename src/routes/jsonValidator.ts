@@ -10,8 +10,6 @@ const ajv = new ajvValidator();
 router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   const { file, schemas, rules } = req.body;
 
-  console.log(file, schemas, rules);
-
   // Validate JSON syntax
   if (!JsonSyntaxValidator.validateJsonSyntax(file) ||
       !schemas.every((schema: string) => JsonSyntaxValidator.validateJsonSyntax(schema)) ||
@@ -19,9 +17,19 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
     return res.status(400).send("Request body is not well formed");
   }
 
-  // ajv.validate(file);
+  const resultSchemas: JSON[] = [];
+  schemas.forEach((schema: JSON) => {
+    resultSchemas.push(ajv.validate(file, schema));
+  });
+  const resultRules: JSON[] = [];
+  rules.forEach((schema: JSON) => {
+    resultRules.push(ajv.validate(file, schema));
+  });
   
-  res.send("Endpoint working as expected");
+  res.json({ 
+    schemas: resultSchemas,
+    rules: resultRules
+  });
 });
 
 router.get('/', (req: Request, res: Response) => {

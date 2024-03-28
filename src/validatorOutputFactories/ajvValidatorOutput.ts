@@ -7,7 +7,7 @@ import { validatorOutputFactoryInterface } from "./validatorOutputFactoryInterfa
  * validation process into a JSON object
  */
 export class ajvValidatorOutput implements validatorOutputFactoryInterface {
-    static validObject = JSON.parse(JSON.stringify("Valid object"));
+    static validObject = { valid: true };
     /**
      * Converts the output of the validation into a JSON object
      * @param output The error output of the validation

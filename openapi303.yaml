@@ -43,10 +43,18 @@ paths:
               schema:
                 type: object
                 properties:
-                  validationResult:
-                    type: object
+                  schemas:
+                    type: array
+                    items:
+                      type: object
+                      example: {"valid": true}
                     description: A JSON object containing the validation results.
-                    example: {"valid": true}
+                  rules:
+                    type: array
+                    items:
+                      type: object
+                      example: {"valid": true}
+                    description: A JSON object containing the validation results.
         '400':
           description: Bad request
           content:

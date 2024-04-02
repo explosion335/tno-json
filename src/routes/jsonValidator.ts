@@ -7,13 +7,17 @@ export const router = Router();
 
 const ajv = new ajvValidator();
 
-router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
+router.post("/", (req: Request<ValidationRequestAPIModel>, res: Response) => {
   const { file, schemas, rules } = req.body;
 
   // Validate JSON syntax
-  if (!JsonSyntaxValidator.validateJsonSyntax(file) ||
-      !schemas.every((schema: string) => JsonSyntaxValidator.validateJsonSyntax(schema)) ||
-      !rules.every((rule: string) => JsonSyntaxValidator.validateJsonSyntax(rule))) {
+  if (
+    !JsonSyntaxValidator.validateJsonSyntax(file) ||
+    !schemas.every((schema: string) =>
+      JsonSyntaxValidator.validateJsonSyntax(schema),
+    ) ||
+    !rules.every((rule: string) => JsonSyntaxValidator.validateJsonSyntax(rule))
+  ) {
     return res.status(400).send("Request body is not well formed");
   }
 
@@ -25,10 +29,10 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   rules.forEach((schema: JSON) => {
     resultRules.push(ajv.validate(file, schema));
   });
-  
-  res.json({ 
+
+  res.json({
     schemas: resultSchemas,
-    rules: resultRules
+    rules: resultRules,
   });
 });
 

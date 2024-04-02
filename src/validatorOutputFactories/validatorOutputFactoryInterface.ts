@@ -1,3 +1,3 @@
 export interface validatorOutputFactoryInterface {
-    convert(output: any, valid?: boolean): JSON
+  convert(output: any, valid?: boolean): JSON;
 }

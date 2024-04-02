@@ -1,12 +1,14 @@
 import express, { Express, Request, Response } from "express";
-import {jsonValidator} from "./routes";
+import { jsonValidator } from "./routes";
 
 const app: Express = express();
-const cors = require('cors');
+const cors = require("cors");
 
-app.use(express.urlencoded({
-  extended: true
-}));
+app.use(
+  express.urlencoded({
+    extended: true,
+  }),
+);
 app.use(express.json());
 app.use(cors());
 app.use("/validate", jsonValidator);

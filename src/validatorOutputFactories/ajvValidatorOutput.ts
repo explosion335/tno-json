@@ -16,7 +16,7 @@ export class ajvValidatorOutput implements validatorOutputFactoryInterface {
    */
   convert(
     output:
-      | ErrorObject<string, Record<string, any>, unknown>[]
+      | ErrorObject<string, Record<string, unknown>, unknown>[]
       | null
       | undefined,
     valid: boolean,

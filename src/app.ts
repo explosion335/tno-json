@@ -1,8 +1,8 @@
 import express, { Express, Request, Response } from "express";
 import { jsonValidator } from "./routes";
+import cors from "cors";
 
 const app: Express = express();
-const cors = require("cors");
 
 app.use(
   express.urlencoded({

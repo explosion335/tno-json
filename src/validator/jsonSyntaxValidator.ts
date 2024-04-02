@@ -1,5 +1,5 @@
 export class JsonSyntaxValidator {
-  static validateJsonSyntax(jsonObject: any): boolean {
+  static validateJsonSyntax(jsonObject: unknown): boolean {
     try {
       return typeof jsonObject === "object" && jsonObject !== null
         ? true

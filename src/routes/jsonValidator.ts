@@ -32,8 +32,4 @@ router.post('/', (req: Request<ValidationRequestAPIModel>, res: Response) => {
   });
 });
 
-router.get('/', (req: Request, res: Response) => {
-  res.send('This is jsonValidator.ts');
-});
-
 export default router;

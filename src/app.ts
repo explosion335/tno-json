@@ -11,9 +11,9 @@ app.use(express.json());
 app.use(cors());
 app.use("/validate", jsonValidator);
 
+// Keep this endpoint in for health check purposes
 app.get("/", (req: Request, res: Response) => {
-  res.send("Express + TypeScript Server");
-  res.status(200);
+  res.status(200).send();
 });
 
 export default app;

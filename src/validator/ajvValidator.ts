@@ -2,13 +2,13 @@ import { ajvValidatorOutput } from "../validatorOutputFactories/ajvValidatorOutp
 import { Validator } from "./validatorInterface";
 import Ajv from "ajv";
 
+// A class that houses the function we use to validate JSON files
 const ajv = new Ajv({
   strict: "log",
   allErrors: true,
 });
 const outputFactory = new ajvValidatorOutput();
 
-// A class that houses the function we use to validate JSON files
 export class ajvValidator implements Validator {
   /**
    * A Function that accepts two JSON objects representing a JSON file to

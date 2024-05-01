@@ -1,4 +1,4 @@
-import { ajvValidatorOutput } from "../../src/validatorOutputFactories/ajvValidatorOutput"
+import { ajvValidatorOutput } from "../../src/outputFactories/ajvValidatorOutput"
 
 const factory = new ajvValidatorOutput();
 

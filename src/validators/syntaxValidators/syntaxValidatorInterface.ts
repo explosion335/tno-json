@@ -8,5 +8,5 @@ import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFa
  * ValidationOutputFactory to format the output it will return.
  */
 export interface SyntaxValidator {
-  validateSyntax(obj: object, outputFactory?: ValidationOutputFactory | null): object
+  validateSyntax(obj: string, outputFactory?: ValidationOutputFactory | null): object
 }

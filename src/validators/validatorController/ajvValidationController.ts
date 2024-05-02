@@ -8,6 +8,6 @@ export class AjvValidationController implements ValidatorController{
     const semanticValidator  = new AjvSemanticValidator();
     const resultSemantics = semanticValidator.validateSemantics(file, schemas, null);
     //Validate buisness when needed;
-    //return result;
+    return resultSemantics;
   }
 }

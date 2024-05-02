@@ -24,27 +24,13 @@ export class AjvSemanticValidator implements SemanticValidator {
         // TODO: Remove cast (and allow for async validation?)
         const isValid = validate(obj) as boolean;
 
-        return this.formatOutput(isValid, validate.errors, outputFactory);
+        return outputFactory ? outputFactory.convert(isValid, validate.errors) : {Valid: isValid, Errors: validate.errors};
       }
-      return this.formatOutput(true, null, outputFactory);
+      return outputFactory ? outputFactory.convert(true, null) : {Valid: true};
     } catch (e) {
       console.log("Error occurred:");
       console.log(e);
-      return this.formatOutput(false, { errors: e.message }, outputFactory);
+      return outputFactory ? outputFactory.convert(false, { errors: e.message }) : {Valid: false, Errors: e.message};
     }
-  }
-
-  private formatOutput(
-    isValid: boolean,
-    data?: object | object[] | null,
-    outputFactory?: ValidationOutputFactory | null,
-  ): object {
-    if (outputFactory) {
-      return outputFactory.convert(isValid, data);
-    }
-    return {
-      Valid: isValid,
-      Errors: data,
-    };
   }
 }

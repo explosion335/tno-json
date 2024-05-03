@@ -6,5 +6,5 @@
  * and combine the output to be passed back to the caller.
  */
 export interface ValidatorController {
-  validate(file: object, schemas: object[], rules: object[]): object;
+  validate(file: unknown, schemas?: unknown[], rules?: unknown[]): object;
 }

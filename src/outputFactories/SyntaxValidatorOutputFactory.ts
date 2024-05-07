@@ -1,20 +1,21 @@
-import { SyntaxValidationError } from "../app";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
-const stringFormat = new RegExp("Bad control character in string literal in JSON at position [0-9]+")
+const stringFormat = new RegExp("position [0-9]+")
 
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
-  convert(valid: boolean, data?: SyntaxValidationError | null): object {
-    if(data) {
-      if(data.message.search(stringFormat) != -1) {
+  convert(valid: boolean, data?: object | null): object {
+    console.log(data);
+    if(data && "error" in data && "body" in data) {
+      if((data.error as string).search(stringFormat) != -1) {
         // The message field is of the right type
         // to extract the position of the syntax error
 
-        const pos = data.message.search(new RegExp("[0-9]+"));
+        const pos = (data.error as string).search(new RegExp("[0-9]+"));
+        console.log(pos);
         if(pos != -1) {
-          console.log(data.body);
-          const posError = +data.message.substring(pos);
-          const lineNum = this.extractLineNumber(data.body, posError);
+          const posError = +(data.error as string).substring(pos);
+          console.log(posError);
+          const lineNum = this.extractLineNumber((data.body as string), posError);
           console.log(lineNum);
         }
       }
@@ -24,7 +25,8 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
 
   extractLineNumber(jsonString: string, pos: number): number {
     const sub = jsonString.substring(0, pos);
-    const count = (sub.match(new RegExp("\\n")) || []).length;
+    console.log(sub);
+    const count = sub.split("\n").length - 1;
     return count;
   }
 }

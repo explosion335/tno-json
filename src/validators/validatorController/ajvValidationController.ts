@@ -2,6 +2,7 @@ import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { SemanticValidatorOutputFactory } from "../../outputFactories/SemanticValidatorOutputFactory";
 import { ValidationModel } from "../../Models/ValidationModel";
+import { SyntaxValidatorOutputFactory } from "../../outputFactories/SyntaxValidatorOutputFactory";
 
 
 export class AjvValidationController implements ValidatorController{
@@ -17,7 +18,10 @@ export class AjvValidationController implements ValidatorController{
       return resultSemantics;
     } catch(err) {
       if(err instanceof SyntaxError) {
-        console.log(err);
+        const output = new SyntaxValidatorOutputFactory().convert(false, {error: err.message,  body: body.toString()});
+        console.log(output);
+      
+
       }
       return {};
     }

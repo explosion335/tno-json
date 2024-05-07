@@ -3,10 +3,6 @@ import { jsonValidator } from "./routes";
 import cors from "cors";
 import { SyntaxValidatorOutputFactory } from "./outputFactories/SyntaxValidatorOutputFactory";
 
-export interface SyntaxValidationError extends SyntaxError {
-  type: string,
-  body: string
-}
 
 //Our app.ts file that starts up our application.
 const app: Express = express();

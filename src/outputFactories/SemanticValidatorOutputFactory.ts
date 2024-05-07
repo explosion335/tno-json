@@ -1,15 +1,11 @@
+import { ErrorObject } from "ajv";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
 export class SemanticValidatorOutputFactory implements ValidationOutputFactory {
-  convert(valid: boolean, data?: object | object[] | null): object {
-    let temp: object = new Object;
-    if (valid == true) {
-      if (data == null) {
-        return temp;
-      }
-      temp = data;
-      return temp;
+  convert(valid: boolean, data?: ErrorObject<string, Record<string, unknown>, unknown>[] | null): object {
+    if(data) {
+      
     }
-    return temp;
+    return {};
   }
 }

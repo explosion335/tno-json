@@ -4,6 +4,8 @@ import Ajv, { AnySchemaObject } from "ajv"; // Draft 07
 import addFormats from "ajv-formats";
 import draft6MetaSchema from "ajv/dist/refs/json-schema-draft-06.json";
 import { AnyValidateFunction } from "ajv/dist/core";
+import ajvErrors from "ajv-errors";
+
 
 const config = {
   strict: true,
@@ -16,6 +18,9 @@ const ajv = new Ajv(config);
 
 ajv.addMetaSchema(draft6MetaSchema); // Include Draft 06
 
+ajvErrors(ajvV2020);
+ajvErrors(ajvV2019);
+ajvErrors(ajv);
 addFormats(ajvV2020);
 addFormats(ajvV2019);
 addFormats(ajv);

@@ -1,15 +1,25 @@
 import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { SemanticValidatorOutputFactory } from "../../outputFactories/SemanticValidatorOutputFactory";
+import { ValidationModel } from "../../Models/ValidationModel";
 
 
 export class AjvValidationController implements ValidatorController{
-  validate(file: object, schemas: object[], rules: object[]): object{
-    
-
-    const resultSemantics = new AjvSemanticValidator()
-      .validateSemantics(file, schemas, new SemanticValidatorOutputFactory());
-    //Validate buisness when needed;
-    return resultSemantics;
+  validate(body: Buffer): object{
+    // cast to string, then to object
+    try {
+      const stringOfBody = body.toString();
+      const obj = JSON.parse(stringOfBody) as ValidationModel;
+  
+      const resultSemantics = new AjvSemanticValidator()
+        .validateSemantics(obj.file, obj.schemas, new SemanticValidatorOutputFactory());
+      //Validate buisness when needed;
+      return resultSemantics;
+    } catch(err) {
+      if(err instanceof SyntaxError) {
+        console.log(err);
+      }
+      return {};
+    }
   }
 }

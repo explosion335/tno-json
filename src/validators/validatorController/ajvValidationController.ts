@@ -13,7 +13,6 @@ const semanticValidator = new AjvSemanticValidator();
 
 export class AjvValidationController implements ValidatorController {
   private schemas: object[] = [];
-  // private rules: object[] = [];
   private isSyntaxValid: boolean = true;
   private isSchemaValid: boolean = true;
   private syntaxErrors: object[] = [];

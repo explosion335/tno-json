@@ -8,7 +8,12 @@ export class jsonSyntaxValidator implements SyntaxValidator {
       JSON.parse(obj);
       return outputFactory ? outputFactory.convert(true, null) : { isValid: true };
     } catch (e) {
-      return outputFactory ? outputFactory.convert(false, e) : { isValid: false, errors: [e.message] };
+      return outputFactory ? outputFactory.convert(false, {error: e, json: obj} as jsonSyntaxValidatorData) : { isValid: false, errors: [e.message] };
     }
   }
+}
+
+export interface jsonSyntaxValidatorData {
+  error: Error,
+  json: string
 }

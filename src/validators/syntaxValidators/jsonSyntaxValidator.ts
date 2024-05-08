@@ -1,16 +1,14 @@
+import { ValidationResult } from "../../Models/validationResult";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { SyntaxValidator } from "./syntaxValidatorInterface";
 
 export class jsonSyntaxValidator implements SyntaxValidator {
-
-  validateSyntax(obj: string, outputFactory?: ValidationOutputFactory | null): object {
+  validateSyntax(obj: string, outputFactory?: ValidationOutputFactory | null): ValidationResult {
     try {
       JSON.parse(obj);
-      const result = { isValid: true, error: null };
-      return outputFactory ? outputFactory.convert(true, result) : result;
-    } catch (error) {
-      const result = { isValid: false, error: error.message };
-      return outputFactory ? outputFactory.convert(false, result) : result;
+      return outputFactory ? outputFactory.convert(true, null) : { isValid: true };
+    } catch (e) {
+      return outputFactory ? outputFactory.convert(false, e) : { isValid: false, errors: [e.message] };
     }
   }
 }

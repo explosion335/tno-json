@@ -19,18 +19,18 @@ paths:
               type: object
               properties:
                 file:
-                  type: object
-                  description: JSON object(s) to be validated.
+                  type: string
+                  description: JSON string to be validated.
                 schemas:
                   type: array
                   items:
-                    type: object
-                  description: JSON Schema(s) for validation.
+                    type: string
+                  description: JSON string(s) for validation.
                 rules:
                   type: array
                   items:
-                    type: object
-                  description: Business Rules for validation.
+                    type: string
+                  description: Business string for validation.
               required:
                 - file
                 - schemas

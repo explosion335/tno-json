@@ -1,3 +1,5 @@
+import { ValidationResult } from "../Models/validationResult";
+
 /*
 * An interface that represents a basic implementation of a class that can format
 * the output of a validator so that it can be sent to a frontend and presented
@@ -8,5 +10,5 @@
 * can be used to pass additional data like errors, warnings, etc.
 */
 export interface ValidationOutputFactory {
-  convert(valid: boolean, data?: object | object[] | null): object
+  convert(valid: boolean, data?: object | object[] | null): ValidationResult
 }

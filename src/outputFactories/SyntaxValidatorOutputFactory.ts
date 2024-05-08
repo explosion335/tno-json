@@ -1,10 +1,11 @@
+import { ValidationResult } from "../Models/validationResult";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
 const stringFormat = new RegExp("position [0-9]+")
 
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
-  convert(valid: boolean, data?: object | null): object {
-    console.log(data);
+  convert(valid: boolean, data?: object | null): ValidationResult {
+    // console.log(data);
     if(data && "error" in data && "body" in data) {
       if((data.error as string).search(stringFormat) != -1) {
         // The message field is of the right type
@@ -20,7 +21,9 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
         }
       }
     }
-    return {};
+    return {
+      isValid: true
+    };
   }
 
   extractLineNumber(jsonString: string, pos: number): number {

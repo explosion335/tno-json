@@ -2,13 +2,13 @@ import { ValidationResult } from "../Models/validationResult";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
 const stringFormat = new RegExp("position [0-9]+")
-const errorPosMessage = new RegExp("at");
+const errorPosMessage = new RegExp(" at position [0-9]+");
 
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
   convert(valid: boolean, data?: Error | null): ValidationResult {
     // console.log(data);
     if(data) {
-      const errorMessage = data.message.substring(0, data.message.search(errorPosMessage)-1);
+      const errorMessage = data.message.substring(0, data.message.search(errorPosMessage));
       
       if(data.message.search(stringFormat) != -1) {
         // The message field is of the right type
@@ -33,7 +33,7 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
     const lines = sub.split("\n");
     const count = lines.length;
     //const line =  lines[count-1];
-    const col = lines[count-1].length + 1;
+    const col = lines[count - 1].length + 1;
     return {colNumber: col, lineNumber: count, errorMessage: errorName};
   }
 

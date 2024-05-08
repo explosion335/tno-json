@@ -20,8 +20,7 @@ export class AjvValidationController implements ValidatorController{
       if(err instanceof SyntaxError) {
         const output = new SyntaxValidatorOutputFactory().convert(false, {error: err.message,  body: body.toString()});
         console.log(output);
-      
-
+        return output;
       }
       return {};
     }

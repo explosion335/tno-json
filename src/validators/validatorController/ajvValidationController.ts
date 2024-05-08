@@ -70,6 +70,7 @@ export class AjvValidationController implements ValidatorController {
   private parseStringIfValid(str: string): object | undefined {
     const output = syntaxValidator.validateSyntax(str, syntaxOutputFactory);
     this.isSyntaxValid = this.isSyntaxValid && output.isValid;
+    
     if (output.isValid) {
       return JSON.parse(str);
     } else {

@@ -21,15 +21,18 @@ paths:
                 file:
                   type: string
                   description: JSON string to be validated.
+                  default: "{}"
                 schemas:
                   type: array
                   items:
                     type: string
+                    default: "{}"
                   description: JSON string(s) for validation.
                 rules:
                   type: array
                   items:
                     type: string
+                    default: "{}"
                   description: Business string for validation.
               required:
                 - file

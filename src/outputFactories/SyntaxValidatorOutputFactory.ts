@@ -5,23 +5,23 @@ const stringFormat = new RegExp("position [0-9]+")
 const errorPosMessage = new RegExp("at");
 
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
-  convert(valid: boolean, data?: object | null): ValidationResult {
+  convert(valid: boolean, data?: Error | null): ValidationResult {
     // console.log(data);
-    if(data && "error" in data && "body" in data) {
-      const errorMessage = (data.error as string).substring(0, (data.error as string).search(errorPosMessage)-1);
+    if(data) {
+      const errorMessage = data.message.substring(0, data.message.search(errorPosMessage)-1);
       
-      if((data.error as string).search(stringFormat) != -1) {
+      if(data.message.search(stringFormat) != -1) {
         // The message field is of the right type
         // to extract the position of the syntax error
         
-        const pos = (data.error as string).search(new RegExp("[0-9]+"));
+        const pos = data.message.search(new RegExp("[0-9]+"));
         if(pos != -1) {
-          const posError = +(data.error as string).substring(pos);
-          const errorDetails = this.extractErrorDetails((data.body as string), posError, errorMessage);
-          return errorDetails;
+          const posError = +data.message.substring(pos);
+          const errorDetails = this.extractErrorDetails(data.message, posError, errorMessage);
+          return { isValid: false, errors: [errorDetails] };
         }
       }
-      return {colNumber: 0, lineNumber: 0, errorMessage: errorMessage};
+      return { isValid: false, errors: [{colNumber: 0, lineNumber: 0, errorMessage: errorMessage}]};
     }
     return {
       isValid: true

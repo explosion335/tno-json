@@ -5,7 +5,7 @@ import { ValidationResult } from "../models/validationResult";
 export class AjvValidatorOutputFactory implements ValidationOutputFactory {
   convert(
     valid: boolean,
-    data?: AjvValidatorOutputInterface,
+    data?: AjvValidatorOutputInterface | null,
   ): ValidationResult {
     if (data) {
       const errors: object[] = [];

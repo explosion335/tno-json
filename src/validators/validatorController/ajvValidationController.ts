@@ -1,10 +1,12 @@
 import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { jsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
-import { SchemaErrors, ValidationResultsModel } from "../../Models/validationResultsModel";
+import {
+  SchemaErrors,
+  ValidationResultsModel,
+} from "../../models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/semanticValidatorOutputFactory";
 import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
-
 
 const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();
@@ -18,7 +20,7 @@ export class AjvValidationController implements ValidatorController {
   private syntaxErrors: object[] = [];
   private schemaErrors: SchemaErrors = {
     errors: [],
-    warns: []
+    warns: [],
   };
 
   validate(
@@ -47,10 +49,10 @@ export class AjvValidationController implements ValidatorController {
         );
         console.log(output);
         this.isSchemaValid = output.isValid;
-        if(!output.isValid && output.errors) {
+        if (!output.isValid && output.errors) {
           this.schemaErrors.errors = output.errors;
         }
-        if(!output.isValid && output.warns) {
+        if (!output.isValid && output.warns) {
           this.schemaErrors.warns = output.warns;
         }
       }
@@ -70,7 +72,7 @@ export class AjvValidationController implements ValidatorController {
   private parseStringIfValid(str: string): object | undefined {
     const output = syntaxValidator.validateSyntax(str, syntaxOutputFactory);
     this.isSyntaxValid = this.isSyntaxValid && output.isValid;
-    
+
     if (output.isValid) {
       return JSON.parse(str);
     } else {

@@ -1,23 +1,26 @@
 import { ErrorObject } from "ajv";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
-import { ValidationResult } from "../Models/validationResult";
+import { ValidationResult } from "../models/validationResult";
 
 export class AjvValidatorOutputFactory implements ValidationOutputFactory {
-  convert(valid: boolean, data?: AjvValidatorOutputInterface): ValidationResult {
-    if(data) {
+  convert(
+    valid: boolean,
+    data?: AjvValidatorOutputInterface,
+  ): ValidationResult {
+    if (data) {
       const errors: object[] = [];
       const warns: object[] = [];
-      if(data.errors) {
-        data.errors.forEach(error => {
+      if (data.errors) {
+        data.errors.forEach((error) => {
           console.log(error.message);
           errors.push({ message: error.message });
         });
       }
-      if(data.warns) {
-        data.warns.forEach(warn => {
+      if (data.warns) {
+        data.warns.forEach((warn) => {
           console.log(warn);
           warns.push(warn);
-        })
+        });
       }
       return { isValid: valid, errors: errors, warns: warns };
     }
@@ -26,6 +29,6 @@ export class AjvValidatorOutputFactory implements ValidationOutputFactory {
 }
 
 export interface AjvValidatorOutputInterface {
-  errors?: Error[] | null,
-  warns?: ErrorObject<string, Record<string, unknown>, unknown>[] | null
+  errors?: Error[] | null;
+  warns?: ErrorObject<string, Record<string, unknown>, unknown>[] | null;
 }

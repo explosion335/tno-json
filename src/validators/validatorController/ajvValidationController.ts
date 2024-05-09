@@ -6,9 +6,8 @@ import {
   ValidationResultsModel,
 } from "../../models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/semanticValidatorOutputFactory";
-import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
 
-const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
+const syntaxOutputFactory = new AjvValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();
 const syntaxValidator = new jsonSyntaxValidator();
 const semanticValidator = new AjvSemanticValidator();

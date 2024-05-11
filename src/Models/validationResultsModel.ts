@@ -1,3 +1,6 @@
+/*
+ * A standardized interface for returning details of a specifc step in the validation.
+ */
 export interface ValidationResultsModel {
   syntaxValid: boolean,
   schemaValid: boolean,

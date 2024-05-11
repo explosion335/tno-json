@@ -2,26 +2,31 @@ import { ValidationResult } from "../models/validationResult";
 import { jsonSyntaxValidatorData } from "../validators/syntaxValidators/jsonSyntaxValidator";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
-const stringFormat = new RegExp("position [0-9]+");
-const errorPosMessage = new RegExp(" at position [0-9]+");
+const stringFormat = new RegExp("position [0-9]+"); // The starting position of the substring containing the postion
+const errorPosMessage = new RegExp(" at position [0-9]+"); // The ending position of the message for the error.
 
+/*
+ * A class that will deal with formating any error that pops up during the validationg of the syntax.
+ * This class will return an object that will tell us if the synatx was valid or not, and if it is the latter,
+ * it will also contain the line number, the column number and the error message.
+ */
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
   convert(
     valid: boolean,
     data?: jsonSyntaxValidatorData | null,
   ): ValidationResult {
-    if (data) {
+    if (data) { // check if there is an error that we can fomrat,
       const error = data.error;
       const errorMessage = error.message.substring(
         0,
         error.message.search(errorPosMessage),
-      );
+      ); // Extract the message of the error without the position.
 
-      if (error.message.search(stringFormat) != -1) {
-        const pos = error.message.search(new RegExp("[0-9]+"));
+      if (error.message.search(stringFormat) != -1) { // Check if the error contains any information about the position of the mistake
+        const pos = error.message.search(new RegExp("[0-9]+")); // Extract the position in the error message for the postion of the mistake.
         if (pos != -1) {
-          const posError = +error.message.substring(pos);
-          const errorDetails = this.extractErrorDetails(
+          const posError = +error.message.substring(pos); // Extract the postion of the mistake in the file.
+          const errorDetails = this.extractErrorDetails( // Get the details of the error.
             data.json,
             posError,
             errorMessage,
@@ -29,7 +34,7 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
           return { isValid: valid, errors: [errorDetails] };
         }
       }
-      return {
+      return { // Return the error details without the search as there was no position to find.
         isValid: valid,
         errors: [{ colNumber: 0, lineNumber: 0, errorMessage: data.error.message }],
       };
@@ -39,21 +44,29 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
     };
   };
 
-  private extractErrorDetails(
-    jsonString: string,
-    pos: number,
-    errorName: string,
-  ): ErrorDetails {
-    console.log(pos);
-    const sub = jsonString.substring(0, pos);
-    const lines = sub.split("\n");
-    const count = lines.length;
-    //const line =  lines[count-1];
-    const col = lines[count - 1].length; // TODO: test whether this must increase by 1
-    return { colNumber: col, lineNumber: count, errorMessage: errorName };
+  /*
+ * A method to extract the line number, the column number based on the postion of the error in the file.
+ */
+private extractErrorDetails(
+  jsonString: string,
+  pos: number,
+  errorName: string,
+): ErrorDetails {
+  //console.log(pos);
+  const sub = jsonString.substring(0, pos); // Exract the substring till the position.
+  const lines = sub.split("\n"); // Separate the string into lines.
+  const count = lines.length; // Count the lines.
+  //const line =  lines[count-1];
+  const col = lines[count - 1].length; // TODO: test whether this must increase by 1. Check the length of the final line.
+  return { colNumber: col, lineNumber: count, errorMessage: errorName };
   }
 }
 
+/*
+ * An interface that will contain the details of the error.
+ * It will contain the column and the line number of where the syntax mistake is.
+ * It will also contain the error message and if needed the line itself.
+ */
 interface ErrorDetails {
   colNumber: number;
   lineNumber: number;

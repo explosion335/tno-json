@@ -12,6 +12,7 @@ router.post("/", async (req, res) => {
   let output = new Object();
   const timer = setInterval(function () {
     output = controller.validate(file, schemas, rules);
+    clearInterval(timer);
   }, 10000);
   setTimeout(function (output: object) {
     if (output === undefined) {

@@ -1,5 +1,5 @@
-import Ajv2020 from "ajv/dist/2020";
-import Ajv2019 from "ajv/dist/2019";
+import Ajv2020 from "ajv/dist/2020";        // 2020-12
+import Ajv2019 from "ajv/dist/2019";        // 2019-09
 import Ajv, { AnySchemaObject } from "ajv"; // Draft 07
 import addFormats from "ajv-formats";
 import draft6MetaSchema from "ajv/dist/refs/json-schema-draft-06.json";

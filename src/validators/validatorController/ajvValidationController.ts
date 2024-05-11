@@ -1,13 +1,11 @@
 import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { jsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
-import {
-  SchemaErrors,
-  ValidationResultsModel,
-} from "../../models/validationResultsModel";
-import { AjvValidatorOutputFactory } from "../../outputFactories/semanticValidatorOutputFactory";
+import { ValidationResultsModel } from "../../models/validationResultsModel";
+import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOutputFactory";
+import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
 
-const syntaxOutputFactory = new AjvValidatorOutputFactory();
+const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();
 const syntaxValidator = new jsonSyntaxValidator();
 const semanticValidator = new AjvSemanticValidator();
@@ -17,10 +15,7 @@ export class AjvValidationController implements ValidatorController {
   private isSyntaxValid: boolean = true;
   private isSchemaValid: boolean = true;
   private syntaxErrors: object[] = [];
-  private schemaErrors: SchemaErrors = {
-    errors: [],
-    warns: [],
-  };
+  private schemaErrors: object[] | null | undefined = [];
 
   validate(
     file: string,
@@ -46,13 +41,9 @@ export class AjvValidationController implements ValidatorController {
           this.schemas,
           semanticOutputFactory,
         );
-        console.log(output);
         this.isSchemaValid = output.isValid;
-        if (!output.isValid && output.errors) {
-          this.schemaErrors.errors = output.errors;
-        }
-        if (!output.isValid && output.warns) {
-          this.schemaErrors.warns = output.warns;
+        if (!output.isValid) {
+          this.schemaErrors = output.errors;
         }
       }
     } catch (e) {
@@ -70,6 +61,7 @@ export class AjvValidationController implements ValidatorController {
 
   private parseStringIfValid(str: string): object | undefined {
     const output = syntaxValidator.validateSyntax(str, syntaxOutputFactory);
+    console.log(output);
     this.isSyntaxValid = this.isSyntaxValid && output.isValid;
 
     if (output.isValid) {

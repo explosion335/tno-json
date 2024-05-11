@@ -26,20 +26,20 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
             posError,
             errorMessage,
           );
-          return { isValid: false, errors: [errorDetails] };
+          return { isValid: valid, errors: [errorDetails] };
         }
       }
       return {
-        isValid: false,
-        errors: [{ colNumber: 0, lineNumber: 0, errorMessage: errorMessage }],
+        isValid: valid,
+        errors: [{ colNumber: 0, lineNumber: 0, errorMessage: data.error.message }],
       };
     }
     return {
-      isValid: true,
+      isValid: valid,
     };
-  }
+  };
 
-  extractErrorDetails(
+  private extractErrorDetails(
     jsonString: string,
     pos: number,
     errorName: string,

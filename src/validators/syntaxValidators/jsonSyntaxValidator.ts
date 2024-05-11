@@ -12,7 +12,7 @@ export class jsonSyntaxValidator implements SyntaxValidator {
       return outputFactory
         ? outputFactory.convert(true, null)
         : { isValid: true };
-    } catch (e) {
+    } catch(e) {
       return outputFactory
         ? outputFactory.convert(false, {
             error: e,

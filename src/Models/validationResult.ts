@@ -1,5 +1,5 @@
 export interface ValidationResult {
     isValid: boolean,
-    errors?: object[] | null
+    errors?: object[] | null,
     warns?: object[] | null
 }

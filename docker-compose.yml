@@ -1,4 +1,4 @@
-version: '3.8'
+version: "3.8"
 services:
   web:
     build:
@@ -12,3 +12,7 @@ services:
     environment:
       NODE_ENV: development
       DEBUG: nodejs-docker-express:*
+    deploy:
+      resources:
+        limits:
+          cpus: .01

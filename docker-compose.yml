@@ -1,12 +1,11 @@
-version: '3.8'
 services:
   web:
     build:
       context: ./
-      target: dev
+      target: dev # prod or dev
     volumes:
       - .:/src
-    command: npx ts-node src/app.ts
+    command: npx ts-node src/server.ts
     ports:
       - "3000:3000"
     environment:

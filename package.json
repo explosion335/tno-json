@@ -4,7 +4,7 @@
   "private": true,
   "main": "dist/server.ts",
   "scripts": {
-    "start": "node ./bin/www",
+    "start": "npm run build && node ./dist/src/server.js",
     "dev": "nodemon ./src/server.ts",
     "build": "tsc",
     "test": "jest"

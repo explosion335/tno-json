@@ -69,7 +69,6 @@ export class AjvValidationController implements ValidatorController {
   */
   private parseStringIfValid(str: string): object | undefined {
     const output = syntaxValidator.validateSyntax(str, syntaxOutputFactory); // Validate the syntax
-    console.log(output);
     this.isSyntaxValid = this.isSyntaxValid && output.isValid; // Make sure that every object was valid till this point and add this new result.
 
     if (output.isValid) {

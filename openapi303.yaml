@@ -19,18 +19,21 @@ paths:
               type: object
               properties:
                 file:
-                  type: object
-                  description: JSON object(s) to be validated.
+                  type: string
+                  description: JSON string to be validated.
+                  default: "{}"
                 schemas:
                   type: array
                   items:
-                    type: object
-                  description: JSON Schema(s) for validation.
+                    type: string
+                    default: "{}"
+                  description: JSON string(s) for validation.
                 rules:
                   type: array
                   items:
-                    type: object
-                  description: Business Rules for validation.
+                    type: string
+                    default: "{}"
+                  description: Business string for validation.
               required:
                 - file
                 - schemas
@@ -42,19 +45,33 @@ paths:
             application/json:
               schema:
                 type: object
+                required: 
+                  - syntaxValid
+                  - schemaValid
                 properties:
-                  schemas:
+                  syntaxValid:
+                    type: boolean
+                    description: Returns whether all the passed files / objects are syntax valid
+                  schemaValid:
+                    type: boolean
+                    description: Returns whether the file was schema valid against the passed schemas
+                  rulesValid:
+                    type: boolean
+                    description: Returns whether the file was semantically valid with all the business rules
+                  syntaxErrors:
                     type: array
+                    description: Array containing all the syntax errors in the passed files / objects
                     items:
                       type: object
-                      example: {"valid": true}
-                    description: A JSON object containing the validation results.
-                  rules:
+                      description: Object containing the error details about a syntax error. How this object looks like depends on the implementation
+                  schemaErrors:
                     type: array
+                    description: Array containing all the schema errors of the passed file
                     items:
                       type: object
-                      example: {"valid": true}
-                    description: A JSON object containing the validation results.
+                      description: Object containing the error details about a schema error. How this object looks like depends on the implementation
+                  
+                    
         '400':
           description: Bad request
           content:

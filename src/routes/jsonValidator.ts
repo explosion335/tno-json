@@ -6,7 +6,7 @@ export const router = Router();
 
 //receive the POST request, separate the files to be validated, the schemas,
 //and the business rules so we can pass them separately where necessary.
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
   const { file, schemas, rules } = req.body;
   const controller = new AjvValidationController();
   const output = controller.validate(file, schemas, rules);

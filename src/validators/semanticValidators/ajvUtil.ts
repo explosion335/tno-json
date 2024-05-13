@@ -1,9 +1,11 @@
-import Ajv2020 from "ajv/dist/2020";
-import Ajv2019 from "ajv/dist/2019";
+import Ajv2020 from "ajv/dist/2020";        // 2020-12
+import Ajv2019 from "ajv/dist/2019";        // 2019-09
 import Ajv, { AnySchemaObject } from "ajv"; // Draft 07
 import addFormats from "ajv-formats";
 import draft6MetaSchema from "ajv/dist/refs/json-schema-draft-06.json";
 import { AnyValidateFunction } from "ajv/dist/core";
+import ajvErrors from "ajv-errors";
+
 
 const config = {
   strict: true,
@@ -16,6 +18,9 @@ const ajv = new Ajv(config);
 
 ajv.addMetaSchema(draft6MetaSchema); // Include Draft 06
 
+ajvErrors(ajvV2020);
+ajvErrors(ajvV2019);
+ajvErrors(ajv);
 addFormats(ajvV2020);
 addFormats(ajvV2019);
 addFormats(ajv);

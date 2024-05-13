@@ -6,9 +6,20 @@ export const router = Router();
 
 //receive the POST request, separate the files to be validated, the schemas,
 //and the business rules so we can pass them separately where necessary.
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
   const { file, schemas, rules } = req.body;
-  const output = new AjvValidationController().validate(file, schemas, rules);
+  const controller = new AjvValidationController();
+  let output = new Object();
+  const timer = setInterval(function () {
+    output = controller.validate(file, schemas, rules);
+    clearInterval(timer);
+  }, 10000);
+  setTimeout(function (output: object) {
+    if (output === undefined) {
+      clearInterval(timer);
+      console.log("timed out");
+    }
+  }, 30);
 
   //Compile validation results so we can show them to the user.
   res.json(output);

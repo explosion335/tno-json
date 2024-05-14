@@ -58,10 +58,10 @@ paths:
         '400':
           description: Bad request
           content:
-            text/html:
+            text/plain:
               schema:
                 type: string
-                example: Request body is not well formed
+                example: files, schemas, and rules are required.
         # '500':
         #   description: Internal server error
         #   content:

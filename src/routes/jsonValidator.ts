@@ -1,20 +1,23 @@
 import { Router, Request, Response } from "express";
 import { AjvValidationController } from "../validators/validatorController/ajvValidationController";
-import { body, validationResult } from 'express-validator';
+import { check, validationResult } from "express-validator";
 
 export const router = Router();
 
 router.post(
   "/",
   [
-    body('file').notEmpty().trim().escape(),
-    body('schemas').notEmpty().trim().escape(),
-    body('rules').notEmpty().trim().escape()
+    check("file").exists().trim().escape(),
+    check("schemas").exists().trim().escape(),
+    check("rules").exists().trim().escape(),
   ],
   (req: Request, res: Response) => {
     const errors = validationResult(req);
+    // If error exist, return a status 400
     if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
+      res.status(400);
+      res.set("Content-Type", "text/plain");
+      return res.send("files, schemas, and rules are required.");
     }
 
     const { file, schemas, rules } = req.body;
@@ -23,7 +26,7 @@ router.post(
     const output = controller.validate(file, schemas, rules);
 
     res.json(output);
-  }
+  },
 );
 
 export default router;

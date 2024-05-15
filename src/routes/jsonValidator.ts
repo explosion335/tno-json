@@ -9,9 +9,9 @@ export const router = Router();
 //and the business rules so we can pass them separately where necessary.
 router.post("/",
   [
-    check("file").exists().trim().escape(),
-    check("schemas").exists().trim().escape(),
-    check("rules").exists().trim().escape(),
+    check("file").exists(),
+    check("schemas").isArray().exists(),
+    check("rules").isArray(),
   ],
   async (req: Request, res: Response) => {
     // Extracts errors from the request

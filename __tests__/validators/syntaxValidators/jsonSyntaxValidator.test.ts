@@ -48,7 +48,7 @@ describe("JSON syntax validator", () => {
       expect(setup().validateSyntax(validString, new SyntaxValidatorOutputFactory())).toMatchObject(validOutput);
     });
 
-    test("Test to see that conver is called", ()=> {
+    test("Test to see that convert is called", ()=> {
       setup().validateSyntax(validString, mockOutputFactory);
       expect(mockOutputFactory.convert).toHaveBeenCalled();
     });

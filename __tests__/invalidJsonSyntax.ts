@@ -1,5 +1,9 @@
 export const invalidJsonSyntax = [
     {
+        desc: "Missing parenthesis ",
+        str: "{foo"
+    },
+    {
         desc: "Trailing comma",
         str: "{\"foo\": 1,}"
     },

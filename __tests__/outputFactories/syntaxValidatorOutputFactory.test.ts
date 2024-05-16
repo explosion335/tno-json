@@ -1,4 +1,4 @@
-import { SyntaxValidatorOutputFactory } from "../../src/outputFactories/syntaxValidatorOutputFactory"
+import { ErrorDetails, SyntaxValidatorOutputFactory } from "../../src/outputFactories/syntaxValidatorOutputFactory"
 import { jsonSyntaxValidatorData } from "../../src/validators/syntaxValidators/jsonSyntaxValidator";
 import { invalidJsonSyntax } from "../invalidJsonSyntax";
 
@@ -45,8 +45,14 @@ describe("syntax validator output factory", () => {
         const output = setup().convert(false, createValidationData(getSyntaxError(obj.str), obj.str))
         expect(output.isValid).toBe(false);
         expect(output.errors).toBeDefined();
-        expect(output.errors).toContain({});
-      })
+        expect(output.errors).toHaveLength(1);
+        const errors = output.errors as ErrorDetails[];
+        errors.forEach(e => {   // We must check each field independently
+          if(e.colNumber) expect(e.colNumber).toBeGreaterThan(0);
+          if(e.lineNumber) expect(e.lineNumber).toBeGreaterThan(0);
+          expect(e.errorMessage).toBeDefined();
+        });
+      });
     });
-  })
-})
+  });
+});

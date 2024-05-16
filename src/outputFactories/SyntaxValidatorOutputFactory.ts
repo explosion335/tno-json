@@ -36,7 +36,7 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
       }
       return { // Return the error details without the search as there was no position to find.
         isValid: valid,
-        errors: [{ colNumber: 0, lineNumber: 0, errorMessage: data.error.message }],
+        errors: [{ errorMessage: data.error.message }],
       };
     }
     return {
@@ -67,9 +67,9 @@ private extractErrorDetails(
  * It will contain the column and the line number of where the syntax mistake is.
  * It will also contain the error message and if needed the line itself.
  */
-interface ErrorDetails {
-  colNumber: number;
-  lineNumber: number;
+export interface ErrorDetails {
+  colNumber?: number;
+  lineNumber?: number;
   errorMessage: string;
   //line: string
 }

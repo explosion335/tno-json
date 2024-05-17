@@ -1,2 +1,2 @@
 export { router as jsonValidator } from "./jsonValidator";
-//The standard index route.
+// The standard index route.

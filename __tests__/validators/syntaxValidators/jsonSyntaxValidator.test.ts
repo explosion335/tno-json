@@ -1,30 +1,29 @@
 import { ValidationResult } from "../../../src/models/validationResult";
-import { jsonSyntaxValidator } from "../../../src/validators/syntaxValidators/jsonSyntaxValidator"
-import { invalidJsonSyntax } from "../../invalidJsonSyntax";
-import {SyntaxValidatorOutputFactory} from "../../../src/outputFactories/syntaxValidatorOutputFactory"
-import {ValidationOutputFactory} from "../../../src/outputFactories/validatorOutputFactoryInterface"
+import { JsonSyntaxValidator } from "../../../src/validators/syntaxValidators/jsonSyntaxValidator";
+import { invalidJsonSyntax } from "../../util/invalidJsonSyntax";
+import { SyntaxValidatorOutputFactory } from "../../../src/outputFactories/syntaxValidatorOutputFactory";
+import { ValidationOutputFactory } from "../../../src/outputFactories/validatorOutputFactoryInterface";
 
-const setup = function(): jsonSyntaxValidator {
-  return new jsonSyntaxValidator();
-}
+const setup = function (): JsonSyntaxValidator {
+  return new JsonSyntaxValidator();
+};
 
 const validString = JSON.stringify({});
 
 const validOutput: ValidationResult = {
-  isValid: true
-}
+  isValid: true,
+};
 
-
-const getSyntaxError = function(str: string): SyntaxError {
+const getSyntaxError = function (str: string): SyntaxError {
   try {
     JSON.parse(str);
-  } catch(e) {
+  } catch (e) {
     if (e instanceof SyntaxError) {
       return e;
     }
   }
   return new SyntaxError("Default syntax error");
-}
+};
 
 describe("JSON syntax validator", () => {
   describe("Valid JSON syntax tests", () => {
@@ -37,18 +36,24 @@ describe("JSON syntax validator", () => {
     });
 
     test("Valid object, undefined output factory", () => {
-      expect(setup().validateSyntax(validString, undefined)).toMatchObject(validOutput);
+      expect(setup().validateSyntax(validString, undefined)).toMatchObject(
+        validOutput,
+      );
     });
-  
+
     test("Valid object, null pointer as output factory", () => {
-      expect(setup().validateSyntax(validString, null)).toMatchObject(validOutput);
+      expect(setup().validateSyntax(validString, null)).toMatchObject(
+        validOutput,
+      );
     });
 
     test("Valid object, actual factory", () => {
-      expect(setup().validateSyntax(validString, new SyntaxValidatorOutputFactory())).toMatchObject(validOutput);
+      expect(
+        setup().validateSyntax(validString, new SyntaxValidatorOutputFactory()),
+      ).toMatchObject(validOutput);
     });
 
-    test("Test to see that convert is called", ()=> {
+    test("Test to see that convert is called", () => {
       setup().validateSyntax(validString, mockOutputFactory);
       expect(mockOutputFactory.convert).toHaveBeenCalled();
     });
@@ -62,18 +67,24 @@ describe("JSON syntax validator", () => {
         convert: jest.fn(),
       };
     });
-    invalidJsonSyntax.forEach(obj => {
+    invalidJsonSyntax.forEach((obj) => {
       test(obj.desc + ", undefined output factory", () => {
-        expect(setup().validateSyntax(obj.str, undefined)).toMatchObject({ isValid: false, errors: [getSyntaxError(obj.str).message]});
+        expect(setup().validateSyntax(obj.str, undefined)).toMatchObject({
+          isValid: false,
+          errors: [getSyntaxError(obj.str).message],
+        });
       });
       test(obj.desc + ", null pointer as output factory", () => {
-        expect(setup().validateSyntax(obj.str, null)).toMatchObject({ isValid: false, errors: [getSyntaxError(obj.str).message]});
+        expect(setup().validateSyntax(obj.str, null)).toMatchObject({
+          isValid: false,
+          errors: [getSyntaxError(obj.str).message],
+        });
       });
-      
-      test("Test to see that conver is called", ()=> {
+
+      test("Test to see that conver is called", () => {
         setup().validateSyntax(validString, mockOutputFactory);
         expect(mockOutputFactory.convert).toHaveBeenCalled();
       });
     });
   });
-})
+});

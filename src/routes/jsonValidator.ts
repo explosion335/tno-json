@@ -2,16 +2,17 @@ import { Router, Request, Response } from "express";
 import { AjvValidationController } from "../validators/validatorController/ajvValidationController";
 import { check, validationResult } from "express-validator";
 
-//The route we use to receive and handle the POST requests for validating JSON
 export const router = Router();
 
-//receive the POST request, separate the files to be validated, the schemas,
-//and the business rules so we can pass them separately where necessary.
+/**
+ * API endpoint for receiving and processing 
+ * JSON validation requests
+ */
 router.post("/",
   [
     check("file").exists(),
     check("schemas").isArray().exists(),
-    check("rules").isArray(),
+    check("rules").isArray(),             // `rules` are not mandatory
   ],
   async (req: Request, res: Response) => {
     // Extracts errors from the request
@@ -24,11 +25,11 @@ router.post("/",
     }
 
     const { file, schemas, rules } = req.body;
-    const controller = new AjvValidationController();
-    const output = controller.validate(file, schemas, rules);
+    const controller = new AjvValidationController();           // Create validation controller
+    const output = controller.validate(file, schemas, rules);   // Validate JSON validation request
 
-    //Compile validation results so we can show them to the user.
-    res.json(output);
+    res.status(200);        // Valid request
+    res.json(output);       // Send validation output
   });
 
 export default router;

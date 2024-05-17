@@ -4,6 +4,10 @@ module.exports = {
   testEnvironment: 'node',
   collectCoverage: true,
   testPathIgnorePatterns: [
-    "invalidJsonSyntax.ts"
+    "util/*",
+    "dist/*"
+  ],
+  coveragePathIgnorePatterns: [
+    "dist/*"
   ]
 };

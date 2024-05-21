@@ -9,6 +9,11 @@ import { ValidationResult } from "../../models/validationResult";
  * ValidationOutputFactory to format the output it will return.
  */
 export interface SyntaxValidator {
+  /**
+   * Function for validating the syntax of an object
+   * @param obj The object
+   * @param outputFactory Optional output factory to format output
+   */
   validateSyntax(
     obj: string,
     outputFactory?: ValidationOutputFactory | null,

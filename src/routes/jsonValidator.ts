@@ -12,9 +12,9 @@ const cleaner = (key: string, value: any): any => key === "__proto__" ? undefine
 // and the business rules so we can pass them separately where necessary.
 router.post("/",
   [
-    check("file").exists().trim().escape(),
-    check("schemas").exists().trim().escape(),
-    check("rules").exists().trim().escape(),
+    check("file").exists(),
+    check("schemas").isArray().exists(),
+    check("rules").isArray(),             // `rules` are not mandatory
   ],
   async (req: Request, res: Response) => {
     // Extract errors from the request

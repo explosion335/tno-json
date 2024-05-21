@@ -9,7 +9,7 @@ export const router = Router();
  * JSON validation requests
  */
 router.post(
-  "/validate",
+  "/",
   [
     check("file").exists(),
     check("schemas").isArray().exists(),

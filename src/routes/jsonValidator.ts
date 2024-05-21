@@ -5,14 +5,15 @@ import { check, validationResult } from "express-validator";
 export const router = Router();
 
 /**
- * API endpoint for receiving and processing 
+ * API endpoint for receiving and processing
  * JSON validation requests
  */
-router.post("/",
+router.post(
+  "/validate",
   [
     check("file").exists(),
     check("schemas").isArray().exists(),
-    check("rules").isArray(),             // `rules` are not mandatory
+    check("rules").isArray(), // `rules` are not mandatory
   ],
   async (req: Request, res: Response) => {
     // Extracts errors from the request
@@ -25,11 +26,12 @@ router.post("/",
     }
 
     const { file, schemas, rules } = req.body;
-    const controller = new AjvValidationController();           // Create validation controller
-    const output = controller.validate(file, schemas, rules);   // Validate JSON validation request
+    const controller = new AjvValidationController(); // Create validation controller
+    const output = controller.validate(file, schemas, rules); // Validate JSON validation request
 
-    res.status(200);        // Valid request
-    res.json(output);       // Send validation output
-  });
+    res.status(200); // Valid request
+    res.json(output); // Send validation output
+  },
+);
 
 export default router;

@@ -7,11 +7,13 @@ import { clientErrorHandler } from "./clientErrorHandler";
 const app: Express = express();
 
 app.use(express.json());
-app.use(express.urlencoded({
-  extended: true
-}))
-app.use(cors());                              // Setting up cors
-app.use("/validate", jsonValidator);          // Setting up the route to be used for validation
+app.use(
+  express.urlencoded({
+    extended: true,
+  }),
+);
+app.use(cors()); // Setting up cors
+app.use("/validate", jsonValidator); // Setting up the route to be used for validation
 app.use(clientErrorHandler);
 
 // Keep this endpoint in for health check purposes

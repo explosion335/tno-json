@@ -1,5 +1,5 @@
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
-import { ValidationResult } from "../../models/validationResult";
+import { ValidationResult } from "../../Models/validationResult";
 
 /**
  * An interface for syntax validation.

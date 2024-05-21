@@ -1,9 +1,9 @@
 import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { JsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
-import { ValidationResultsModel } from "../../models/validationResultsModel";
+import { ValidationResultsModel } from "../../Models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOutputFactory";
-import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
+import { SyntaxValidatorOutputFactory } from "../../outputFactories/SyntaxValidatorOutputFactory";
 
 const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();

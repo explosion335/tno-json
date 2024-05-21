@@ -1,4 +1,4 @@
-import { ValidationResult } from "../models/validationResult";
+import { ValidationResult } from "../Models/validationResult";
 
 /*
  * An interface that represents a basic implementation of a class that can format

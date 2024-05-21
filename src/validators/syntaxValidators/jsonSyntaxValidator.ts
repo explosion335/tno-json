@@ -2,6 +2,13 @@ import { ValidationResult } from "../../Models/validationResult";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { SyntaxValidator } from "./syntaxValidatorInterface";
 
+const cleaner = (key: string, value: unknown): unknown => {
+  if(key === "__proto__") {
+    throw new Error("The key `__proto__` is not allowed in this JSON object");
+  }
+  return value;
+}
+
 /**
  * Class JsonSyntaxValidator
  * 
@@ -14,7 +21,7 @@ export class JsonSyntaxValidator implements SyntaxValidator {
     outputFactory?: ValidationOutputFactory | null,
   ): ValidationResult {
     try {
-      JSON.parse(obj); // Try parsing it into an object
+      console.log(JSON.parse(obj, cleaner)); // Try parsing it into an object
       return outputFactory
         ? outputFactory.convert(true, null)
         : { isValid: true };

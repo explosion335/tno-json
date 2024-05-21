@@ -10,5 +10,11 @@ import { ValidationResult } from "../models/validationResult";
  * can be used to pass additional data like errors, warnings, etc.
  */
 export interface ValidationOutputFactory {
+  /**
+   * Converts the passed data into a implementation specific format.
+   * Returns a ValidationResult object
+   * @param valid True if validation was successful and no issues where found, false otherwise
+   * @param data Object or array of objects containing data about errors, warns, etc
+   */
   convert(valid: boolean, data?: object | object[] | null): ValidationResult;
 }

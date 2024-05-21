@@ -10,6 +10,14 @@ import { ValidationResult } from "../../models/validationResult";
  * format the results.
  */
 export interface SemanticValidator {
+  /**
+   * Function that validates the object according
+   * to semantic rules.
+   * 
+   * @param obj The object to be validated
+   * @param semantics The semantic rules
+   * @param outputFactory Optional output factory, for output formatting
+   */
   validateSemantics(
     obj: object,
     semantics: object[],

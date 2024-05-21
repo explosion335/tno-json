@@ -1,5 +1,5 @@
 /*
- * A standardized interface for returning details of a specifc step in the validation.
+ * A standardized interface for returning details of each step in the validation.
  */
 export interface ValidationResultsModel {
   syntaxValid: boolean,

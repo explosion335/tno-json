@@ -1,7 +1,7 @@
 import app from "./app";
 import dotenv from "dotenv";
 
-//A server.ts file that sets the port for the application to run on.
+// A server.ts file that sets the port for the application to run on.
 
 dotenv.config();
 

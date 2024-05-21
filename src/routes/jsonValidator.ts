@@ -2,12 +2,14 @@ import { Router, Request, Response } from "express";
 import { AjvValidationController } from "../validators/validatorController/ajvValidationController";
 import { check, validationResult } from "express-validator";
 
+// The route we use to receive and handle the POST requests for validating JSON
 export const router = Router();
 
-/**
- * API endpoint for receiving and processing 
- * JSON validation requests
- */
+// Sanitize against prototype pollution
+const cleaner = (key: string, value: any): any => key === "__proto__" ? undefined : value;
+
+// Receive the POST request, separate the files to be validated, the schemas,
+// and the business rules so we can pass them separately where necessary.
 router.post("/",
   [
     check("file").exists(),
@@ -15,21 +17,26 @@ router.post("/",
     check("rules").isArray(),             // `rules` are not mandatory
   ],
   async (req: Request, res: Response) => {
-    // Extracts errors from the request
+    // Extract errors from the request
     const errors = validationResult(req);
-    // If error exist, return status 400
+    // If errors exist, return status 400
     if (!errors.isEmpty()) {
-      res.status(400);
-      res.set("Content-Type", "text/plain");
-      return res.send("files, schemas, and rules are required.");
+      return res.status(400).json({ errors: errors.array() });
     }
 
     const { file, schemas, rules } = req.body;
-    const controller = new AjvValidationController();           // Create validation controller
-    const output = controller.validate(file, schemas, rules);   // Validate JSON validation request
 
-    res.status(200);        // Valid request
-    res.json(output);       // Send validation output
+    // Parse and sanitize the raw input strings
+    const sanitizedFile = JSON.parse(file, cleaner);
+    const sanitizedSchemas = schemas.map((schema: string) => JSON.parse(schema, cleaner));
+    const sanitizedRules = rules.map((rule: string) => JSON.parse(rule, cleaner));
+
+    // Pass the sanitized input strings to the AjvValidationController
+    const controller = new AjvValidationController();
+    const output = controller.validate(sanitizedFile, sanitizedSchemas, sanitizedRules);
+
+    // Compile validation results so we can show them to the user.
+    res.json(output);
   });
 
 export default router;

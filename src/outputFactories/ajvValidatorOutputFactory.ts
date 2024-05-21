@@ -1,6 +1,6 @@
 import { ErrorObject } from "ajv";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
-import { ValidationResult } from "../models/validationResult";
+import { ValidationResult } from "../Models/validationResult";
 
 /*
  * Class AjvValidatorOutputFactory

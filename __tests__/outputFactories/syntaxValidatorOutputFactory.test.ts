@@ -1,7 +1,7 @@
 import {
   ErrorDetails,
   SyntaxValidatorOutputFactory,
-} from "../../src/outputFactories/syntaxValidatorOutputFactory";
+} from "../../src/outputFactories/SyntaxValidatorOutputFactory";
 import { JsonSyntaxValidatorData } from "../../src/validators/syntaxValidators/jsonSyntaxValidator";
 import { invalidJsonSyntax } from "../util/invalidJsonSyntax";
 

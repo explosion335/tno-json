@@ -1,4 +1,4 @@
-import { ValidationResult } from "../../models/validationResult";
+import { ValidationResult } from "../../Models/validationResult";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { SyntaxValidator } from "./syntaxValidatorInterface";
 

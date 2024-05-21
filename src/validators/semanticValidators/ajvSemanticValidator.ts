@@ -2,7 +2,7 @@ import { SchemaObject } from "ajv";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { AjvUtil } from "./ajvUtil";
 import { SemanticValidator } from "./semanticValidatorInterface";
-import { ValidationResult } from "../../models/validationResult";
+import { ValidationResult } from "../../Models/validationResult";
 
 /**
  * Class AjvSemanticValidator

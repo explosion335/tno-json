@@ -1,6 +1,6 @@
 import { AjvSemanticValidator } from "../../../src/validators/semanticValidators/ajvSemanticValidator"
 import { ValidationOutputFactory } from "../../../src/outputFactories/validatorOutputFactoryInterface"
-import { ValidationResult } from "../../../src/models/validationResult";
+import { ValidationResult } from "../../../src/Models/validationResult";
 import { createSchema } from "../../util/createAjvSchema";
 import { SchemaObject } from "ajv";
 

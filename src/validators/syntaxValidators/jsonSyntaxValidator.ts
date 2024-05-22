@@ -2,6 +2,7 @@ import { ValidationResult } from "../../Models/validationResult";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { SyntaxValidator } from "./syntaxValidatorInterface";
 
+// Sanitize the JSON, throw an error if the key `__proto__` is in the object 
 const cleaner = (key: string, value: unknown): unknown => {
   if(key === "__proto__") {
     throw new Error("The key `__proto__` is not allowed in this JSON object");

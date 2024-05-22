@@ -17,11 +17,18 @@ const semanticValidator = new AjvSemanticValidator();
  * validates the syntax of each stringified object, but does not validate any rules
  */
 export class AjvValidationController implements ValidatorController {
-  private schemas: object[] = [];
-  private isSyntaxValid: boolean = true;
-  private isSchemaValid: boolean = true;
-  private syntaxErrors: object[] = [];
-  private schemaErrors: object[] | null | undefined = [];
+  private schemas: object[];
+  private isSyntaxValid: boolean;
+  private isSchemaValid: boolean;
+  private syntaxErrors: object[];
+  private schemaErrors: object[] | null | undefined;
+
+  constructor() {
+    this.schemas = [];
+    this.isSyntaxValid = true;
+    this.isSchemaValid = true;
+    this.syntaxErrors = [];
+  }
 
   validate(
     file: string,

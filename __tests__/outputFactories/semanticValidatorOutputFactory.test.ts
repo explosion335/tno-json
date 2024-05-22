@@ -4,8 +4,8 @@ const setup = function () {
   return new AjvValidatorOutputFactory();
 };
 
-const getError = function (): Error {
-  return new Error("Test");
+const getError = function (name?: string): Error {
+  return new Error(name || "Test");
 };
 
 const validValidation = {
@@ -46,6 +46,14 @@ describe("semantic validator output factory", () => {
     expect(setup().convert(true, error)).toMatchObject({
       isValid: true,
       errors: [{ type: error.name, message: error.message }],
+    });
+  });
+
+  test("Invalid validation, with error test", () => {
+    const error = getError();
+    expect(setup().convert(true, error)).toMatchObject({
+      isValid: false,
+      errors: [{ type: error.name, message: error.message}]
     });
   });
 });

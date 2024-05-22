@@ -1,7 +1,7 @@
 import { ValidatorController } from "./validatorControllerInterface";
 import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator";
 import { JsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
-import { ValidationResultsModel } from "../../Models/validationResultsModel";
+import { ValidationResultsModel } from "../../models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOutputFactory";
 import { SyntaxValidatorOutputFactory } from "../../outputFactories/SyntaxValidatorOutputFactory";
 
@@ -12,9 +12,9 @@ const semanticValidator = new AjvSemanticValidator();
 
 /**
  * Class AjvValidationController
- * 
- * Controls which validators and output factories are used. This implementation 
- * validates the syntax of each stringified object, but does not validate any rules 
+ *
+ * Controls which validators and output factories are used. This implementation
+ * validates the syntax of each stringified object, but does not validate any rules
  */
 export class AjvValidationController implements ValidatorController {
   private schemas: object[] = [];
@@ -42,12 +42,13 @@ export class AjvValidationController implements ValidatorController {
         });
       }
 
-      if (this.isSyntaxValid) {     // Only continue if there are no syntax errors
+      if (this.isSyntaxValid) {
+        // Only continue if there are no syntax errors
         const output = semanticValidator.validateSemantics(
           fileObj,
           this.schemas,
           semanticOutputFactory,
-        );                          // Schema validation
+        ); // Schema validation
         this.isSchemaValid = output.isValid;
         if (!output.isValid) {
           this.schemaErrors = output.errors;

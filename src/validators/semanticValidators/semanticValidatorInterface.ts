@@ -1,5 +1,5 @@
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
-import { ValidationResult } from "../../Models/validationResult";
+import { ValidationResult } from "../../models/validationResult";
 
 /**
  * An interface for validating the semantics of an object
@@ -13,7 +13,7 @@ export interface SemanticValidator {
   /**
    * Function that validates the object according
    * to semantic rules.
-   * 
+   *
    * @param obj The object to be validated
    * @param semantics The semantic rules
    * @param outputFactory Optional output factory, for output formatting

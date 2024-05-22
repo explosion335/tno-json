@@ -2,14 +2,14 @@ import { SchemaObject } from "ajv";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { AjvUtil } from "./ajvUtil";
 import { SemanticValidator } from "./semanticValidatorInterface";
-import { ValidationResult } from "../../Models/validationResult";
+import { ValidationResult } from "../../models/validationResult";
 
 /**
  * Class AjvSemanticValidator
- * 
- * Implementation of SemanticValidator. Uses Ajv to 
+ *
+ * Implementation of SemanticValidator. Uses Ajv to
  * validate the semantics of the passed object.
- * 
+ *
  * If the request contains more than 1 schema, then
  * we assume that the first schema is the rootschema.
  * That is, the rootschema validates the root of the object
@@ -22,7 +22,8 @@ export class AjvSemanticValidator implements SemanticValidator {
     outputFactory?: ValidationOutputFactory | null,
   ): ValidationResult {
     try {
-      if (semantics.length > 0) { // check if there are any schemas to validate.
+      if (semantics.length > 0) {
+        // check if there are any schemas to validate.
         const ajv = AjvUtil.getAjvInstance(semantics[0]); // Get the ajv instance
 
         if (semantics.length > 1) {
@@ -43,7 +44,8 @@ export class AjvSemanticValidator implements SemanticValidator {
       return outputFactory
         ? outputFactory.convert(true, null)
         : { isValid: true };
-    } catch (e) { // Catches errors that occurs when initialising the Ajv instance
+    } catch (e) {
+      // Catches errors that occurs when initialising the Ajv instance
       return outputFactory
         ? outputFactory.convert(false, e)
         : { isValid: false, errors: [e.message] };

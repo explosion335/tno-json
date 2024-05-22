@@ -1,4 +1,4 @@
-import { ValidationResult } from "../../../src/Models/validationResult";
+import { ValidationResult } from "../../../src/models/validationResult";
 import { JsonSyntaxValidator } from "../../../src/validators/syntaxValidators/jsonSyntaxValidator";
 import { invalidJsonSyntax } from "../../util/invalidJsonSyntax";
 import { SyntaxValidatorOutputFactory } from "../../../src/outputFactories/SyntaxValidatorOutputFactory";

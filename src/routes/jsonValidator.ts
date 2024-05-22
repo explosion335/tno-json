@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { AjvValidationController } from "../validators/validatorController/ajvValidationController";
+import { AjvValidationController } from "../validators/validatorControllers/ajvValidationController";
 import { check, validationResult } from "express-validator";
 
 export const router = Router();

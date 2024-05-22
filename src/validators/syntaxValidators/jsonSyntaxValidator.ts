@@ -21,7 +21,7 @@ export class JsonSyntaxValidator implements SyntaxValidator {
     outputFactory?: ValidationOutputFactory | null,
   ): ValidationResult {
     try {
-      console.log(JSON.parse(obj, cleaner)); // Try parsing it into an object
+      JSON.parse(obj, cleaner); // Try parsing it into an object
       return outputFactory
         ? outputFactory.convert(true, null)
         : { isValid: true };

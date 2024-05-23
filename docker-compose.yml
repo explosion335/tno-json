@@ -1,16 +1,15 @@
-version: '3.8'
-
 services:
   web:
     build:
-      context: .
-      dockerfile: Dockerfile.prod
-    ports:
-      - "3000:3000"
+      context: ./
+      target: production    # dev || production
     volumes:
       - .:/src
+    # command: npx ts-node dist/src/server.js
+    ports:
+      - "3000:3000"
     environment:
-      NODE_ENV: production
+      # NODE_ENV: production
       DEBUG: nodejs-docker-express:*
     deploy:
       resources:

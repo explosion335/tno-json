@@ -1,7 +1,7 @@
 import { ValidationResult } from "../../../src/models/validationResult";
 import { JsonSyntaxValidator } from "../../../src/validators/syntaxValidators/jsonSyntaxValidator";
 import { invalidJsonSyntax } from "../../util/invalidJsonSyntax";
-import { SyntaxValidatorOutputFactory } from "../../../src/outputFactories/SyntaxValidatorOutputFactory";
+import { SyntaxValidatorOutputFactory } from "../../../src/outputFactories/syntaxValidatorOutputFactory";
 import { ValidationOutputFactory } from "../../../src/outputFactories/validatorOutputFactoryInterface";
 
 const setup = function (): JsonSyntaxValidator {

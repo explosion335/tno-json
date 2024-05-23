@@ -3,7 +3,7 @@ import { AjvSemanticValidator } from "../semanticValidators/ajvSemanticValidator
 import { JsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
 import { ValidationResultsModel } from "../../models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOutputFactory";
-import { SyntaxValidatorOutputFactory } from "../../outputFactories/SyntaxValidatorOutputFactory";
+import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
 
 const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();

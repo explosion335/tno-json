@@ -1,17 +1,31 @@
+# Base image with the necessary dependencies
 FROM node:20-alpine AS base
-
 WORKDIR /src
-COPY package*.json /
-EXPOSE 3000
+COPY package*.json ./
 
-FROM base AS production
-ENV NODE_ENV=production
+# Dependencies installation stage
+FROM base AS deps
 RUN npm ci
-COPY . /
+
+# Build stage
+FROM deps AS build
+COPY . .
+RUN npm run build
+
+# Production stage
+FROM node:20-alpine AS production
+WORKDIR /src
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --only=production
+COPY --from=build /src/dist ./dist
+EXPOSE 3000
 CMD ["npm", "run", "start"]
 
-FROM base AS dev
+# Development stage
+FROM deps AS dev
+WORKDIR /src
 ENV NODE_ENV=development
-RUN npm install -g nodemon && npm install
-COPY . /
+RUN npm install -g nodemon
+COPY . .
 CMD ["npm", "run", "dev"]

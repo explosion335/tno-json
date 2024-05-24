@@ -71,31 +71,9 @@ def validate_json_with_schema(json_instance: str, json_schema: str):
     )
 
     if response.status_code  == 200:
-        return True, response.text
+        return True, json.loads(response)
     else:
-        return False, response.text
-
-
-    # try:
-    #     schema = json.loads(json_schema)
-    # except JSONDecodeError as e:
-    #     result = "Problem with the Schema!\n" + str(e)
-    #     return False, result
-    # try:
-    #     instance = json.loads(json_instance)
-    # except JSONDecodeError as e:
-    #     result = "Problem with the File!\n" + str(e)
-    #     return False, result
-
-    # Draft202012Validator.check_schema(schema)
-    # v = Draft202012Validator(schema)
-    # # v.validate(instance)
-    # result = ""
-    # for error in v.iter_errors(instance):
-    #     result = result + str(error) + "\n\n"
-    # if not result:
-    #     result = "it's all good!"
-    # return True, result
+        return False, json.loads(response)
 
 
 def validate_csv_with_schema(csv: str, csv_schema: str):

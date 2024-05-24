@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  web:
+    image: eu.gcr.io/sacred-sol-99413/evalidator
+    build: .
+    environment:
+      - FLASK_ENV=development # or use 'production'
+      - APP_SECRET_KEY=d^6oMfgaRN!C30La
+      - APP_XML_VALIDATOR_ENDPOINT=https://validator.semantic-treehouse.nl/validation-request
+      - APP_JSON_VALIDATOR_ENDPOINT=http://localhost:3000/validate
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./src/:/app/src/

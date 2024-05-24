@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+
+{% macro render_field(field, class_="u-full-width") %}
+
+{{ field.label }}
+<span class="help">{{ field.description }}</span>
+{{ field(class=class_ + (" has-errors" if field.errors else ""), **kwargs)|safe }}
+{% if field.errors %}
+<ul class="error-list">
+    {% for error in field.errors %}
+    <li>{{ error }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+</dd>
+{% endmacro %}
+
+{% block content %}
+<h1>Validate JSON</h1>
+<p>
+    <span>Here you can validate JSON files using a JSON schema specification according to </span>
+    <a href="https://json-schema.org/understanding-json-schema/index.html" target="_blank">JSON Schema Draft 2020-12</a>
+</p>
+<p>We've provided an example below. Feel free to edit it.</p>
+
+<form action="{{ url_for("validate_json") }}" method="post">
+    {{ form.csrf_token }}
+    <div class="row">
+        {{ render_field(form.jsonSchema) }}
+    </div>
+    <div class="row">
+        {{ render_field(form.jsonFile) }}
+    </div>
+
+    <input type="submit" class="button-primary" value="Validate">
+</form>
+
+{% if errors %}
+<div>Errors</div>
+<pre><code>{{ errors }}</code></pre>
+{% endif %}
+
+{% if result %}
+<div>Validation result</div>
+<pre><code>{{ result }}</code></pre>
+{% endif %}
+
+{% endblock %}

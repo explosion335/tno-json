@@ -1,17 +1,28 @@
 services:
   web:
     build:
-      context: ./
-      target: production    # dev || production
+      context: .
+      dockerfile: Dockerfile.prod
     volumes:
       - .:/src
-    # command: npx ts-node dist/src/server.js
     ports:
       - "3000:3000"
     environment:
-      # NODE_ENV: production
       DEBUG: nodejs-docker-express:*
     deploy:
       resources:
         limits:
           cpus: '1'
+
+  # dev:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.dev
+  #   volumes:
+  #     - .:/src
+  #     - /src/node_modules
+  #   ports:
+  #     - "3001:3001"
+  #   environment:
+  #     DEBUG: nodejs-docker-express:*
+  #   command: ["npm", "run", "dev"]

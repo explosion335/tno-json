@@ -29,36 +29,35 @@ const schemaIdArray = [
   schemaIdDraft06,
   schemaIdDraft04,
 ];
-const util = new AjvUtil();
 
 describe("Ajv Util", () => {
   describe("Ajv instance getter", () => {
     test("Get Ajv Instance V2020-12", () => {
-      expect(util.getAjvInstance(createSchema(schemaId2020))).toBeInstanceOf(
+      expect(AjvUtil.getAjvInstance(createSchema(schemaId2020))).toBeInstanceOf(
         Ajv2020,
       );
     });
 
     test("Get Ajv Instance V2019", () => {
-      expect(util.getAjvInstance(createSchema(schemaId2019))).toBeInstanceOf(
+      expect(AjvUtil.getAjvInstance(createSchema(schemaId2019))).toBeInstanceOf(
         Ajv2019,
       );
     });
 
     test("Get Ajv Instance Draft 07", () => {
-      expect(util.getAjvInstance(createSchema(schemaIdDraft07))).toBeInstanceOf(
+      expect(AjvUtil.getAjvInstance(createSchema(schemaIdDraft07))).toBeInstanceOf(
         Ajv,
       );
     });
 
     test("Get Ajv Instance Draft 06", () => {
-      expect(util.getAjvInstance(createSchema(schemaIdDraft06))).toBeInstanceOf(
+      expect(AjvUtil.getAjvInstance(createSchema(schemaIdDraft06))).toBeInstanceOf(
         Ajv,
       );
     });
 
     test("Get Ajv Instance Draft 04", () => {
-      expect(util.getAjvInstance(createSchema(schemaIdDraft04))).toBeInstanceOf(
+      expect(AjvUtil.getAjvInstance(createSchema(schemaIdDraft04))).toBeInstanceOf(
         Ajv,
       );
     });
@@ -77,19 +76,19 @@ describe("Ajv Util", () => {
       });
 
       test("Add schema without $schema and $id", () => {
-        util.addSchema(ajv, createSchema());
+        AjvUtil.addSchema(ajv, createSchema());
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
       });
 
       test("Add schema with only $id", () => {
-        util.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
+        AjvUtil.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore + 1);
       });
 
       test("Add multiple schemas without $schema and $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(ajv, createSchema());
+          AjvUtil.addSchema(ajv, createSchema());
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         }
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
@@ -98,7 +97,7 @@ describe("Ajv Util", () => {
       test("Add multiple schemas with only $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(
+          AjvUtil.addSchema(
             ajv,
             createSchema(undefined, "http://testing.org/foo/" + i),
           );
@@ -109,13 +108,13 @@ describe("Ajv Util", () => {
 
       schemaIdArray.forEach((schemaId) => {
         test("Add schema without $id, " + schemaId, () => {
-          util.addSchema(ajv, createSchema(schemaId));
+          AjvUtil.addSchema(ajv, createSchema(schemaId));
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         });
 
         if (schemaId == schemaId2020) {
           test("Add schema with $schema and $id, " + schemaId, () => {
-            util.addSchema(
+            AjvUtil.addSchema(
               ajv,
               createSchema(schemaId, "http://testing.org/foo"),
             );
@@ -124,7 +123,7 @@ describe("Ajv Util", () => {
         } else {
           test("Add invalid schema with $id, " + schemaId, () => {
             expect(() =>
-              util.addSchema(
+              AjvUtil.addSchema(
                 ajv,
                 createSchema(schemaId, "http://testing.org/foo"),
               ),
@@ -147,19 +146,19 @@ describe("Ajv Util", () => {
       });
 
       test("Add schema without $schema and $id", () => {
-        util.addSchema(ajv, createSchema());
+        AjvUtil.addSchema(ajv, createSchema());
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
       });
 
       test("Add schema with only $id", () => {
-        util.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
+        AjvUtil.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore + 1);
       });
 
       test("Add multiple schemas without $schema and $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(ajv, createSchema());
+          AjvUtil.addSchema(ajv, createSchema());
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         }
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
@@ -168,7 +167,7 @@ describe("Ajv Util", () => {
       test("Add multiple schemas with only $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(
+          AjvUtil.addSchema(
             ajv,
             createSchema(undefined, "http://testing.org/foo/" + i),
           );
@@ -179,13 +178,13 @@ describe("Ajv Util", () => {
 
       schemaIdArray.forEach((schemaId) => {
         test("Add schema without $id, " + schemaId, () => {
-          util.addSchema(ajv, createSchema(schemaId));
+          AjvUtil.addSchema(ajv, createSchema(schemaId));
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         });
 
         if (schemaId == schemaId2019) {
           test("Add schema with $id, " + schemaId, () => {
-            util.addSchema(
+            AjvUtil.addSchema(
               ajv,
               createSchema(schemaId, "http://testing.org/foo"),
             );
@@ -194,7 +193,7 @@ describe("Ajv Util", () => {
         } else {
           test("Add invalid schema with $id, " + schemaId, () => {
             expect(() =>
-              util.addSchema(
+              AjvUtil.addSchema(
                 ajv,
                 createSchema(schemaId, "http://testing.org/foo"),
               ),
@@ -218,19 +217,19 @@ describe("Ajv Util", () => {
       });
 
       test("Add schema without $schema and $id", () => {
-        util.addSchema(ajv, createSchema());
+        AjvUtil.addSchema(ajv, createSchema());
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
       });
 
       test("Add schema with only $id", () => {
-        util.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
+        AjvUtil.addSchema(ajv, createSchema(undefined, "http://testing.org/foo"));
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore + 1);
       });
 
       test("Add multiple schemas without $schema and $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(ajv, createSchema());
+          AjvUtil.addSchema(ajv, createSchema());
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         }
         expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
@@ -239,7 +238,7 @@ describe("Ajv Util", () => {
       test("Add multiple schemas with only $id", () => {
         const numSchemas = 3;
         for (let i = 0; i < numSchemas; i++) {
-          util.addSchema(
+          AjvUtil.addSchema(
             ajv,
             createSchema(undefined, "http://testing.org/foo/" + i),
           );
@@ -250,13 +249,13 @@ describe("Ajv Util", () => {
 
       schemaIdArray.forEach((schemaId) => {
         test("Add schema without $id, " + schemaId, () => {
-          util.addSchema(ajv, createSchema(schemaId));
+          AjvUtil.addSchema(ajv, createSchema(schemaId));
           expect(getNumOfSchemas(ajv)).toEqual(numSchemasBefore);
         });
 
         if (schemaId == schemaIdDraft07 || schemaId == schemaIdDraft06) {
           test("Add schema with $id, " + schemaId, () => {
-            util.addSchema(
+            AjvUtil.addSchema(
               ajv,
               createSchema(schemaId, "http://testing.org/foo"),
             );
@@ -265,7 +264,7 @@ describe("Ajv Util", () => {
         } else {
           test("Add invalid schema with $id, " + schemaId, () => {
             expect(() =>
-              util.addSchema(
+              AjvUtil.addSchema(
                 ajv,
                 createSchema(schemaId, "http://testing.org/foo"),
               ),
@@ -284,13 +283,13 @@ describe("Ajv Util", () => {
   describe("Schema $id getter", () => {
     test("Schema without $id", () => {
       const schema = createSchema();
-      expect(util.getSchemaId(schema)).toBeUndefined();
+      expect(AjvUtil.getSchemaId(schema)).toBeUndefined();
     });
 
     test("Schema with $id", () => {
       const id = "http://testing.org/foo";
       const schema = createSchema(undefined, id);
-      expect(util.getSchemaId(schema)).toEqual(id);
+      expect(AjvUtil.getSchemaId(schema)).toEqual(id);
     });
   });
 
@@ -301,7 +300,7 @@ describe("Ajv Util", () => {
     });
 
     test("Schema not in Ajv", () => {
-      expect(util.getValidateFunction(ajv, createSchema())).toBeInstanceOf(
+      expect(AjvUtil.getValidateFunction(ajv, createSchema())).toBeInstanceOf(
         Function,
       );
     });
@@ -309,7 +308,7 @@ describe("Ajv Util", () => {
     test("Schema in Ajv", () => {
       const schema = createSchema(undefined, "http://testing.org/foo");
       ajv.addSchema(schema);
-      expect(util.getValidateFunction(ajv, schema)).toBeInstanceOf(Function);
+      expect(AjvUtil.getValidateFunction(ajv, schema)).toBeInstanceOf(Function);
     });
   });
 });

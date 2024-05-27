@@ -29,11 +29,11 @@ export class AjvSemanticValidator implements SemanticValidator {
         
         if (semantics.length > 1) {
           for (let i = 1; i < semantics.length; i++) {
-            util.addSchema(ajv, semantics[i]); // Add all the schemas to the Ajv instance
+            AjvUtil.addSchema(ajv, semantics[i]); // Add all the schemas to the Ajv instance
           }
         }
 
-        const validate = util.getValidateFunction(ajv, semantics[0]); // Get the validate function
+        const validate = AjvUtil.getValidateFunction(ajv, semantics[0]); // Get the validate function
 
         // TODO: Remove cast (and allow for async validation?)
         const isValid = validate(obj) as boolean;

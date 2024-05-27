@@ -46,20 +46,7 @@ const v2019 = "https://json-schema.org/draft/2019-09/schema";
  * all JSON schema versions except for Draft-04
  */
 export class AjvUtil {
-  constructor() {
-    ajvV2020 = new Ajv2020(config);
-    ajvV2019 = new Ajv2019(config);
-    ajv = new Ajv(config);
 
-    ajv.addMetaSchema(draft6MetaSchema); // Include Draft 06
-
-    ajvErrors(ajvV2020);
-    ajvErrors(ajvV2019);
-    ajvErrors(ajv);
-    addFormats(ajvV2020, ["date", "time", "date-time"]);
-    addFormats(ajvV2019, ["date", "time", "date-time"]);
-    addFormats(ajv, ["date", "time", "date-time"]);
-  }
   /**
    * Returns the Ajv instance by looking at 'rootschema'.
    * If the rootschema does not have the field `$schema`,
@@ -67,7 +54,7 @@ export class AjvUtil {
    * @param rootSchema The root schema
    * @returns The required Ajv instance for the rootschema
    */
-  getAjvInstance(rootSchema: AnySchemaObject): Ajv {
+  static getAjvInstance(rootSchema: AnySchemaObject): Ajv {
     if (rootSchema.$schema) {
       /* 
       Only cases for JSON schema 2020-12 and 2019-09,
@@ -94,19 +81,11 @@ export class AjvUtil {
    * @param ajv The Ajv instance
    * @param schema The schema to be added
    */
-  addSchema(ajv: Ajv, schema: AnySchemaObject) {
+  static addSchema(ajv: Ajv, schema: AnySchemaObject) {
     const schemaId = this.getSchemaId(schema);
     if (schemaId && !ajv.getSchema(schemaId)) {
       ajv.addSchema(schema); // Only add the schema if it isn't already included
     }
-  }
-
-  /**
-   * Removes all schemas from the given Ajv instance
-   * @param ajv The Ajv instance
-   */
-  static removeAllSchemas(ajv: Ajv) {
-    ajv.removeSchema();
   }
 
   /**
@@ -127,7 +106,7 @@ export class AjvUtil {
    * @param schema The schema object
    * @returns The value of the `$id` field
    */
-  getSchemaId(schema: AnySchemaObject): string | undefined {
+  static getSchemaId(schema: AnySchemaObject): string | undefined {
     return schema.$id;
   }
 
@@ -141,7 +120,7 @@ export class AjvUtil {
    * @param rootSchema The rootschema
    * @returns The validate function of the rootschema
    */
-  getValidateFunction(
+  static getValidateFunction(
     ajv: Ajv,
     rootSchema: AnySchemaObject,
   ): AnyValidateFunction<unknown> {

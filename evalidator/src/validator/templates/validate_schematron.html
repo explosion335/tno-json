@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% macro render_field(field, class_="u-full-width") %}
+  {{ field.label }}
+  <span class="help">{{ field.description }}</span>
+  {{ field(class=class_ + (" has-errors" if field.errors else ""), **kwargs)|safe }}
+  {% if field.errors %}
+    <ul class="error-list">
+    {% for error in field.errors %}
+      <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+  </dd>
+{% endmacro %}
+
+{% block content %}
+<h1>Validate XML with Schematron</h1>
+<p>
+    <span>Here you can validate XML files using a Schematron specification according to </span>
+    <a href="https://schematron.com/" target="_blank">ISO Schematron 2016</a>
+</p>
+
+<form action="{{ url_for("validate_schematron") }}" method="post">
+  {{ form.csrf_token }}
+  <div class="row">
+      {{ render_field(form.schematronSpec) }}
+  </div>
+  <div class="row">
+      {{ render_field(form.xmlFile) }}
+  </div>
+
+  <input type="submit" class="button-primary" value="Validate">
+</form>
+
+{% if errors %}
+<div>Errors</div>
+<pre><code>{{ errors }}</code></pre>
+{% endif %}
+
+{% if result %}
+<div>Validation result</div>
+<pre><code>{{ result }}</code></pre>
+{% endif %}
+
+<h4>Learn about Schematron</h4>
+<ul>
+  <li><a href="https://www.xml.com/pub/a/2003/11/12/schematron.html" target="_blank">An introduction to schematron</a></li>
+  <li><a href="https://devhints.io/xpath" target="_blank">XPath cheatsheet</a></li>
+  <li><a href="https://www.w3schools.com/xml/xsl_functions.asp" target="_blank">XSLT, XPath, and XQuery Functions</a></li>
+  <li><a href="http://www.datypic.com/sc/schematron/s-schematron.xsd.html" target="_blank">Schematron schema specification</a></li>
+  <li><a href="http://www.datypic.com/sc/schematron/s-svrl.xsd.html" target="_blank">SVRL schema specification</a></li>
+</ul>
+
+{% endblock %}

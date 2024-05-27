@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>eValidator</h1>
+<p>
+    <span>This application allows you to easily validate different document syntaxes<br/>
+        using related schema or ruleset specifications</span>
+</p>
+<p>
+    <strong>Validators</strong>
+    <ul>
+        <li>XML Schema (not available yet)</li>
+        <li><a href="/schematron">XML Schematron</a></li>
+        <li><a href="/json">JSON Schema</a></li>
+        <li><a href="/rdf">RDF SHACL</a></li>
+        <li><a href="/csv">CSV Schema</a></li>
+    </ul>
+</p>
+<p>
+    Version: 0.9.0
+</p>
+
+{% endblock %}

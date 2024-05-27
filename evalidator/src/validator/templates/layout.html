@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>eValidator | Semantic Treehouse</title>
+        <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+        <link rel="stylesheet"
+              href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/styles/default.min.css">
+        <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.8/highlight.min.js"></script>
+        <script>hljs.initHighlightingOnLoad();</script>
+    </head>
+    <body>
+        {% block body %}
+            <nav class="navbar">
+                <div class="container">
+                    <ul class="navbar-list">
+                        <li class="navbar-item">
+                            <a href="/" class="navbar-link">Home</a>
+                        </li>
+                        <li class="navbar-item">
+                            <a href="/xsd" class="navbar-link">XML Schema</a>
+                        </li>
+                        <li class="navbar-item">
+                            <a href="/schematron" class="navbar-link">XML Schematron</a>
+                        </li>
+                        <li class="navbar-item">
+                            <a href="/json" class="navbar-link">JSON Schema</a>
+                        </li>
+                        <li class="navbar-item">
+                            <a href="/rdf" class="navbar-link">RDF SHACL</a>
+                        </li>
+                        <li class="navbar-item">
+                            <a href="/csv" class="navbar-link">CSV Schema</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="main container">
+                {% block content %}{% endblock %}
+            </div>
+        {% endblock %}
+    </body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% macro render_field(field, class_="u-full-width") %}
+  {{ field.label }}
+  <span class="help">{{ field.description }}</span>
+  {{ field(class=class_ + (" has-errors" if field.errors else ""), **kwargs)|safe }}
+  {% if field.errors %}
+    <ul class="error-list">
+    {% for error in field.errors %}
+      <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+  </dd>
+{% endmacro %}
+
+{% block content %}
+<h1>Validate RDF</h1>
+<p>
+    <span>Here you can validate RDF files using a SHACL specification according to </span>
+    <a href="https://www.w3.org/TR/shacl/" target="_blank">Shapes Constraint Language (SHACL)</a>
+</p>
+
+<form action="{{ url_for("validate_rdf") }}" method="post">
+    {{ form.csrf_token }}
+    <div class="row">
+        {{ render_field(form.shaclSpec) }}
+    </div>
+    <div class="row">
+        {{ render_field(form.rdfFile) }}
+    </div>
+
+    <input type="submit" class="button-primary" value="Validate">
+</form>
+
+{% if errors %}
+<div>Errors</div>
+<pre><code>{{ errors }}</code></pre>
+{% endif %}
+
+{% if result %}
+<div>Validation result</div>
+<pre><code>{{ result }}</code></pre>
+{% endif %}
+
+{% endblock %}

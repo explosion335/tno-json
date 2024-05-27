@@ -227,6 +227,10 @@ describe("Ajv Util", () => {
     });
   });
 
+  describe("Remove all schemas function", () => {
+    test.todo("Remove all schemas and test whether the number of schemas has changed");
+  })
+
   describe("Schema $id getter", () => {
     test("Schema without $id", () => {
       const schema = createSchema();

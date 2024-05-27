@@ -5,9 +5,10 @@ module.exports = {
   collectCoverage: true,
   testPathIgnorePatterns: [
     "util/*",
-    "dist/*"
+    "dist/*",
   ],
   coveragePathIgnorePatterns: [
-    "dist/*"
+    "dist/*",
+    "util/*"
   ]
 };

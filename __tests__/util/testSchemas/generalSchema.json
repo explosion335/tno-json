@@ -1,0 +1,68 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+
+    "properties": {
+        "mutually": { "type": "number" },
+        "exclusive": { "type": "number" },
+
+        "enforce": { "type": "number" },
+        "subProperty": {"type": "number" },
+
+        "discern": { "enum": ["include", "exclude"] },
+        "value": { "type": "number" },
+
+        "alwaysRequired": { "type": "number" },
+
+        "either": { "type": "number" },
+        "or": { "type": "number" },
+
+        "minMax": { "type": "number", "minimum": 5, "maximum": 10 }
+
+    },
+ 
+    "oneOf": [
+        {
+            "required": ["mutually"],
+            "not": {"required": ["exclusive"]}
+        },
+        {
+            "required": ["exclusive"],
+            "not": {"required": ["mutually"]}
+        }
+    ],
+
+    "dependentRequired": {
+        "enforce": ["subProperty"]
+    },
+
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "discern": { "const": "include" }
+                }
+            },
+            "then": {
+                "required": ["value"]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "discern": { "const": "exclude" }
+                }
+            },
+            "then": {
+                "not": {"required": ["value"]}
+            }
+        }
+    ],
+
+    "required": ["alwaysRequired"],
+
+    "anyOf": [
+        { "required": ["either"] },
+        { "required": ["or"] }
+    ]
+}

@@ -40,7 +40,7 @@ export class AjvValidationController implements ValidatorController {
       schemas.forEach((schema) => {
         // Parse each schema
         const output = this.parseStringIfValid(schema);
-        output ? this.schemas.push(output) : null;
+        if(output) this.schemas.push(output);
       });
       if (rules) {
         // Parse each rule

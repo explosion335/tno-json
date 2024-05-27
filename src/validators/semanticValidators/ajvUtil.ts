@@ -1,16 +1,24 @@
 import Ajv2020 from "ajv/dist/2020";        // 2020-12
 import Ajv2019 from "ajv/dist/2019";        // 2019-09
 import Ajv, { AnySchemaObject } from "ajv"; // Draft 07
-import addFormats from "ajv-formats";
+import addFormats, { FormatName } from "ajv-formats";
 import draft6MetaSchema from "ajv/dist/refs/json-schema-draft-06.json";
 import { AnyValidateFunction } from "ajv/dist/core";
 import ajvErrors from "ajv-errors";
 
 // Ajv config
 const config = {
-  strict: true,
+  // strict: true,
+  strictSchema: true,
+  strictTypes: true,
+  strictTuples: true,
+  validateFormats: true,
   allErrors: true,
+  $data: true
 };
+
+// String formats
+const formats: FormatName[] = ["date", "time", "date-time"];
 
 const ajvV2020 = new Ajv2020(config);
 const ajvV2019 = new Ajv2019(config);
@@ -21,9 +29,9 @@ ajv.addMetaSchema(draft6MetaSchema); // Include Draft 06
 ajvErrors(ajvV2020);
 ajvErrors(ajvV2019);
 ajvErrors(ajv);
-addFormats(ajvV2020, ["date", "time", "date-time"]);
-addFormats(ajvV2019, ["date", "time", "date-time"]);
-addFormats(ajv, ["date", "time", "date-time"]);
+addFormats(ajvV2020, formats);
+addFormats(ajvV2019, formats);
+addFormats(ajv, formats);
 
 const v2020 = "https://json-schema.org/draft/2020-12/schema";
 const v2019 = "https://json-schema.org/draft/2019-09/schema";
@@ -77,6 +85,14 @@ export class AjvUtil {
     if (schemaId && !ajv.getSchema(schemaId)) {
       ajv.addSchema(schema);    // Only add the schema if it isn't already included
     }
+  }
+
+  /**
+   * Removes all schemas from the given Ajv instance
+   * @param ajv The Ajv instance
+   */
+  static removeAllSchemas(ajv: Ajv) {
+    ajv.removeSchema();
   }
 
   /**

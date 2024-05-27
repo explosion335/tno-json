@@ -51,7 +51,7 @@ describe("semantic validator output factory", () => {
 
   test("Invalid validation, with error test", () => {
     const error = getError();
-    expect(setup().convert(true, error)).toMatchObject({
+    expect(setup().convert(false, error)).toMatchObject({
       isValid: false,
       errors: [{ type: error.name, message: error.message}]
     });

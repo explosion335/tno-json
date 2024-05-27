@@ -1,0 +1,15 @@
+{
+    "mutually": 5,
+
+    "enforce": 5,
+    "subProperty": 5,
+
+    "discern": "exclude",
+
+    "alwaysRequired": 5,
+
+    "either": 5,
+    "or": 5,
+
+    "minMax": 7
+}

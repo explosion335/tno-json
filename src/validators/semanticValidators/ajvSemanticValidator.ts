@@ -21,18 +21,19 @@ export class AjvSemanticValidator implements SemanticValidator {
     semantics: SchemaObject[],
     outputFactory?: ValidationOutputFactory | null,
   ): ValidationResult {
+    const util = new AjvUtil();
     try {
       if (semantics.length > 0) {
         // check if there are any schemas to validate.
-        const ajv = AjvUtil.getAjvInstance(semantics[0]); // Get the ajv instance
+        const ajv = util.getAjvInstance(semantics[0]); // Get the ajv instance
 
         if (semantics.length > 1) {
           for (let i = 1; i < semantics.length; i++) {
-            AjvUtil.addSchema(ajv, semantics[i]); // Add all the schemas to the Ajv instance
+            util.addSchema(ajv, semantics[i]); // Add all the schemas to the Ajv instance
           }
         }
 
-        const validate = AjvUtil.getValidateFunction(ajv, semantics[0]); // Get the validate function
+        const validate = util.getValidateFunction(ajv, semantics[0]); // Get the validate function
 
         // TODO: Remove cast (and allow for async validation?)
         const isValid = validate(obj) as boolean;

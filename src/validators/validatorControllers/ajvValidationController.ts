@@ -22,12 +22,14 @@ export class AjvValidationController implements ValidatorController {
   private isSchemaValid: boolean;
   private syntaxErrors: object[];
   private schemaErrors: object[] | null | undefined;
+  private statusCode: number; // New status code property
 
   constructor() {
     this.schemas = [];
     this.isSyntaxValid = true;
     this.isSchemaValid = true;
     this.syntaxErrors = [];
+    this.statusCode = 200; // Default status code
   }
 
   validate(
@@ -59,10 +61,14 @@ export class AjvValidationController implements ValidatorController {
         this.isSchemaValid = output.isValid;
         if (!output.isValid) {
           this.schemaErrors = output.errors;
+          this.statusCode = 400; // Set status code to 400 for schema validation errors
         }
+      } else {
+        this.statusCode = 400; // Set status code to 400 for syntax validation errors
       }
     } catch (e) {
       console.log(e);
+      this.statusCode = 500; // Set status code to 500 for unexpected errors
     }
 
     return {
@@ -71,6 +77,7 @@ export class AjvValidationController implements ValidatorController {
       rulesValid: true,
       syntaxErrors: this.syntaxErrors,
       schemaErrors: this.schemaErrors,
+      statusCode: this.statusCode, // Include status code in the result
     };
   }
 
@@ -87,7 +94,6 @@ export class AjvValidationController implements ValidatorController {
     if (output.isValid) {
       return JSON.parse(str); // Parse it into an object as we know it is valid
     } else {
-      // TODO: remove cast
       this.syntaxErrors.push(output.errors as object); // Add all the errors
     }
   }

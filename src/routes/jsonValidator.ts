@@ -18,7 +18,7 @@ router.post(
   async (req: Request, res: Response) => {
     // Extracts errors from the request
     const errors = validationResult(req);
-    // If error exist, return status 400
+    // If errors exist, return status 400
     if (!errors.isEmpty()) {
       res.status(400);
       res.set("Content-Type", "text/plain");
@@ -29,7 +29,7 @@ router.post(
     const controller = new AjvValidationController(); // Create validation controller
     const output = controller.validate(file, schemas, rules); // Validate JSON validation request
 
-    res.status(200); // Valid request
+    res.status(output.statusCode || 200); // Use status code from output, default to 200
     res.json(output); // Send validation output
   },
 );

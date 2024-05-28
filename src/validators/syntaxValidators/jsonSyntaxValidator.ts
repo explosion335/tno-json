@@ -2,10 +2,22 @@ import { ValidationResult } from "../../models/validationResult";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { SyntaxValidator } from "./syntaxValidatorInterface";
 
+// Custom error class with an HTTP status code
+class ValidationError extends Error {
+  statusCode: number;
+  
+  constructor(message: string, statusCode: number) {
+    super(message);
+    this.name = "ValidationError";
+    this.statusCode = statusCode;
+  }
+}
+
 // Sanitize the JSON, throw an error if the key `__proto__` is in the object
 const cleaner = (key: string, value: unknown): unknown => {
   if (key === "__proto__") {
-    throw new Error("The key `__proto__` is not allowed in this JSON object");
+    const error = new ValidationError("The key `__proto__` is not allowed in this JSON object", 400);
+    throw error;
   }
   return value;
 };
@@ -28,18 +40,28 @@ export class JsonSyntaxValidator implements SyntaxValidator {
         : { isValid: true };
     } catch (e) {
       // Catch and pass error to output factory or return error
+      const validationErrorData: JsonSyntaxValidatorData = {
+        error: e instanceof Error ? e : new Error("Unknown error"),
+        json: obj,
+      };
+
+      if (e instanceof ValidationError) {
+        validationErrorData.error = e;
+      }
+
       return outputFactory
-        ? outputFactory.convert(false, {
-            error: e,
-            json: obj,
-          } as JsonSyntaxValidatorData)
-        : { isValid: false, errors: [e.message] };
+        ? outputFactory.convert(false, validationErrorData)
+        : { 
+            isValid: false, 
+            errors: [{ message: e.message }],
+            statusCode: e instanceof ValidationError ? e.statusCode : 500 
+          };
     }
   }
 }
 
 /**
- * Interface for the type of object is passed to an output factory
+ * Interface for the type of object passed to an output factory
  */
 export interface JsonSyntaxValidatorData {
   error: Error;

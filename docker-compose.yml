@@ -5,10 +5,9 @@ services:
       dockerfile: Dockerfile.prod
     volumes:
       - .:/src
+      - /src/node_modules
     ports:
       - "3000:3000"
-    environment:
-      DEBUG: nodejs-docker-express:*
     deploy:
       resources:
         limits:

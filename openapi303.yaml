@@ -75,11 +75,31 @@ paths:
         '400':
           description: Bad request
           content:
-            text/plain:
+            application/json:
               schema:
-                type: string
-                example: files, schemas, and rules are required.
-        # '500':
+                type: object
+                required: 
+                  - syntaxValid
+                  - schemaValid
+                properties:
+                  syntaxValid:
+                    type: boolean
+                    description: Returns whether all the passed files / objects are syntax valid
+                    default: false
+                  schemaValid:
+                    type: boolean
+                    description: Returns whether the file was schema valid against the passed schemas
+                    default: true
+                  rulesValid:
+                    type: boolean
+                    description: Returns whether the file was semantically valid with all the business rules
+                    default: true
+                  syntaxErrors:
+                    type: array
+                    description: Array containing all the syntax errors in the passed files / objects
+                    items:
+                      type: object
+                      description: Object containing the error details about a syntax error. How this object looks like depends on the implementation
         #   description: Internal server error
         #   content:
         #     application/json:

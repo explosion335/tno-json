@@ -1,6 +1,6 @@
 # TNO - JSON
 
-A (JSON schema)[https://json-schema.org/] validator backend.
+A [JSON schema](https://json-schema.org/) validator backend.
 
 ## Starting the application
 

@@ -14,4 +14,4 @@ COPY --from=build /src/node_modules ./node_modules
 COPY --from=build /src/dist ./dist
 
 EXPOSE 3000
-CMD ["node", "./dist/src/server.js"]
+CMD ["npm", "run", "start"]

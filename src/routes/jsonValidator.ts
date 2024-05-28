@@ -29,8 +29,8 @@ router.post(
     const controller = new AjvValidationController(); // Create validation controller
     const output = controller.validate(file, schemas, rules); // Validate JSON validation request
 
-    res.status(output.statusCode || 200); // Use status code from output, default to 200
-    res.json(output); // Send validation output
+    res.status(controller.getStatusCode()); // Use status code from controller
+    res.json(output); // Send validation output (excluding status code)
   },
 );
 

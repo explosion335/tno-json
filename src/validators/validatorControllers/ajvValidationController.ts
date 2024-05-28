@@ -22,7 +22,7 @@ export class AjvValidationController implements ValidatorController {
   private isSchemaValid: boolean;
   private syntaxErrors: object[];
   private schemaErrors: object[] | null | undefined;
-  private statusCode: number; // New status code property
+  private statusCode: number; // Internal status code property
 
   constructor() {
     this.schemas = [];
@@ -42,7 +42,7 @@ export class AjvValidationController implements ValidatorController {
       schemas.forEach((schema) => {
         // Parse each schema
         const output = this.parseStringIfValid(schema);
-        if(output) this.schemas.push(output);
+        if (output) this.schemas.push(output);
       });
       if (rules) {
         // Parse each rule
@@ -77,7 +77,6 @@ export class AjvValidationController implements ValidatorController {
       rulesValid: true,
       syntaxErrors: this.syntaxErrors,
       schemaErrors: this.schemaErrors,
-      statusCode: this.statusCode, // Include status code in the result
     };
   }
 
@@ -96,5 +95,12 @@ export class AjvValidationController implements ValidatorController {
     } else {
       this.syntaxErrors.push(output.errors as object); // Add all the errors
     }
+  }
+
+  /**
+   * Get the status code for the current validation results
+   */
+  getStatusCode(): number {
+    return this.statusCode;
   }
 }

@@ -8,5 +8,5 @@ export interface ValidationResultsModel {
   syntaxErrors?: object[] | null;
   schemaErrors?: object[] | null;
   rulesErrors?: object[] | null;
-  statusCode?: number; // Optional status code property
+  statusCode?: number; // Optional
 }

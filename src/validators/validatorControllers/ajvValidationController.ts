@@ -61,7 +61,6 @@ export class AjvValidationController implements ValidatorController {
         this.isSchemaValid = output.isValid;
         if (!output.isValid) {
           this.schemaErrors = output.errors;
-          this.statusCode = 400; // Set status code to 400 for schema validation errors
         }
       } else {
         this.statusCode = 400; // Set status code to 400 for syntax validation errors
@@ -99,6 +98,7 @@ export class AjvValidationController implements ValidatorController {
 
   /**
    * Get the status code for the current validation results
+   * @returns The status code
    */
   getStatusCode(): number {
     return this.statusCode;

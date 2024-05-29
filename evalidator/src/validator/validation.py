@@ -57,8 +57,8 @@ def validate_json_with_schema(json_instance: str, json_schema: str):
     rules = str(json.loads(json.dumps(rules, indent=2)))
 
     body = {
-        "file": str(json.loads(json_instance)),
-        "schemas": [str(json.loads(json_schema))],
+        "file": str(json.dumps(json_instance, separators=(',', ':'))),
+        "schemas": [str(json.dumps(json_instance, separators=(',', ':')))],
         "rules": [str(json.loads(rules))],
     }
 

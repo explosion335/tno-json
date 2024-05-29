@@ -53,16 +53,12 @@ def validate_xml_with_schematron(xml, schematron):
 def validate_json_with_schema(json_instance: str, json_schema: str):
     """Validate that the json file complies to the schema"""
 
-    rules = {}
-    rules = str(json.loads(json.dumps(rules, indent=2)))
-
     body = {
-        "file": str(json.dumps(json_instance, separators=(',', ':'))).replace("\"", ""),
-        "schemas": [str(json.dumps(json_schema, separators=(',', ':'))).replace("\"", "")],
-        "rules": [str(json.loads(rules))],
+        "file": json_instance,
+        "schemas": [json_schema],
+        "rules": None,
     }
 
-    logger.debug(json.dumps(body, indent = 2))
     
     response = requests.post(
         url = getenv('APP_JSON_VALIDATOR_ENDPOINT'),

@@ -1,5 +1,5 @@
 /*
- * A standardized interface for returning details of the validation as a whole.
+ * A standardized interface for returning details of a validation process.
  */
 export interface ValidationResult {
   isValid: boolean;

@@ -2,12 +2,11 @@ import { ValidationResult } from "../models/validationResult";
 import { JsonSyntaxValidatorData } from "../validators/syntaxValidators/jsonSyntaxValidator";
 import { ValidationOutputFactory } from "./validatorOutputFactoryInterface";
 
-const stringFormat = new RegExp("position [0-9]+"); // The starting position of the substring containing the postion
 const errorPosMessage = new RegExp(" at position [0-9]+"); // The ending position of the message for the error.
 
 /*
- * A class that will deal with formating any error that pops up during the validationg of the syntax.
- * This class will return an object that will tell us if the synatx was valid or not, and if it is the latter,
+ * A class that will deal with formating any error that pops up during the validation of the syntax.
+ * This class will return an object that shows if the synatx was valid or not, and if it is the latter,
  * it will also contain the line number, the column number and the error message.
  */
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
@@ -22,14 +21,14 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
     data?: JsonSyntaxValidatorData | null,
   ): ValidationResult {
     if (data) {
-      // check if there is an error that we can fomrat,
+      // check if there is an error that we can format,
       const error = data.error;
       const errorMessage = error.message.substring(
         0,
         error.message.search(errorPosMessage),
       ); // Extract the message of the error without the position.
 
-      if (error.message.search(stringFormat) != -1) {
+      if (error.message.search(errorPosMessage) != -1) {
         // Check if the error contains any information about the position of the mistake
         const pos = error.message.search(new RegExp("[0-9]+")); // Extract the position in the error message for the postion of the mistake.
         if (pos != -1) {
@@ -65,9 +64,8 @@ export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
     //console.log(pos);
     const sub = jsonString.substring(0, pos); // Exract the substring till the position.
     const lines = sub.split("\n"); // Separate the string into lines.
-    const count = lines.length; // Count the lines.
-    //const line =  lines[count-1];
-    const col = lines[count - 1].length; // TODO: test whether this must increase by 1. Check the length of the final line.
+    const count = lines.length;
+    const col = lines[count - 1].length;
     return { colNumber: col, lineNumber: count, errorMessage: errorName };
   }
 }

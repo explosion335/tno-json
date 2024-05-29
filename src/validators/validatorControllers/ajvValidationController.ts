@@ -37,7 +37,15 @@ export class AjvValidationController implements ValidatorController {
     this.schemaErrors = [];
     this.statusCode = 200; // Default status code
   }
-
+  /**
+   * The function that deals with the validation steps of the whole file  along with the schemas. It delegates tasks to different
+   * validators.
+   * @param file The file to be validated. 
+   * @param schemas The schemas to be validated "on" the filed.
+   * @param rules The buisness rules(Not implemented in this version. Not needed)
+   * @returns Whether the file passed all the validation steps and if it didn't, the result will also contain the erros with the reasoning
+   * for why it didnt pass.
+   */
   validate(
     file: string,
     schemas: string[],

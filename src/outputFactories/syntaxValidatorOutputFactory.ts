@@ -11,6 +11,12 @@ const errorPosMessage = new RegExp(" at position [0-9]+"); // The ending positio
  * it will also contain the line number, the column number and the error message.
  */
 export class SyntaxValidatorOutputFactory implements ValidationOutputFactory {
+  /**
+   * Method that adds errors thrown by the syntax validation step to an array and it returns it.
+   * @param valid Boolean on whether the file was schema valid or not.
+   * @param data The error given by the validation process.
+   * @returns A validation result that contains data about the validity of the file and an array of errors.
+   */
   convert(
     valid: boolean,
     data?: JsonSyntaxValidatorData | null,

@@ -8,7 +8,6 @@ from tempfile import NamedTemporaryFile
 from xml.dom import minidom
 
 import requests
-from jsonschema.validators import Draft202012Validator
 from pyshacl import validate as validate_shacl
 
 logger = logging.getLogger("evalidator")
@@ -54,11 +53,16 @@ def validate_xml_with_schematron(xml, schematron):
 def validate_json_with_schema(json_instance: str, json_schema: str):
     """Validate that the json file complies to the schema"""
 
+    rules = {}
+    rules = str(json.loads(json.dumps(rules, indent=2)))
+
     body = {
-        "file": str(json.loads(json_instance)),
-        "schemas": [str(json.loads(json_schema))],
-        "rules": [{}],
+        "file": str(json.dumps(json_instance, separators=(',', ':'))).replace("\"", ""),
+        "schemas": [str(json.dumps(json_schema, separators=(',', ':'))).replace("\"", "")],
+        "rules": [str(json.loads(rules))],
     }
+
+    logger.debug(json.dumps(body, indent = 2))
     
     response = requests.post(
         url = getenv('APP_JSON_VALIDATOR_ENDPOINT'),
@@ -69,9 +73,9 @@ def validate_json_with_schema(json_instance: str, json_schema: str):
     )
 
     if response.status_code  == 200:
-        return True, json.loads(response)
+        return True, response.json()
     else:
-        return False, json.loads(response)
+        return False, response.json()
 
 
 def validate_csv_with_schema(csv: str, csv_schema: str):

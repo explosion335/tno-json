@@ -16,6 +16,13 @@ import { ValidationResult } from "../../models/validationResult";
  * and might reference the other schemas
  */
 export class AjvSemanticValidator implements SemanticValidator {
+  /**
+   * The method that deals with the validation of schemas against a file.
+   * @param obj The file with on which we are going to check the schemas against
+   * @param semantics The array of schemas that will be checked witht the file.
+   * @param outputFactory The factory that will model the result in a manner that is eaasy to process.
+   * @returns The processed result.
+   */
   validateSemantics(
     obj: object,
     semantics: SchemaObject[],

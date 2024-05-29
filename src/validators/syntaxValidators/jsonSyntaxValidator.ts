@@ -13,7 +13,13 @@ class ValidationError extends Error {
   }
 }
 
-// Sanitize the JSON, throw an error if the key `__proto__` is in the object
+/**
+ * Sanitize the JSON, throw an error if the key `__proto__` is in the object as '__proto__' might change the object when 
+ * the object is processed/worked on.
+ * @param key The key to which we are checking with.
+ * @param value The value of the key
+ * @returns The value if it is safe.
+ */
 const cleaner = (key: string, value: unknown): unknown => {
   if (key === "__proto__") {
     const error = new ValidationError("The key `__proto__` is not allowed in this JSON object", 400);
@@ -29,6 +35,12 @@ const cleaner = (key: string, value: unknown): unknown => {
  * is of a valid JSON string.
  */
 export class JsonSyntaxValidator implements SyntaxValidator {
+  /**
+   * Function the validates the syntax of a file.
+   * @param obj The file to be validated.
+   * @param outputFactory The factory the will "mutate" the result into and object that is of the preffered type.
+   * @returns The processed result.
+   */
   validateSyntax(
     obj: string,
     outputFactory?: ValidationOutputFactory | null,

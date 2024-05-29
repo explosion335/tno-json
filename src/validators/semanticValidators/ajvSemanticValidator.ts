@@ -44,7 +44,6 @@ export class AjvSemanticValidator implements SemanticValidator {
 
         const validate = AjvUtil.getValidateFunction(ajv, rootschema as Schema); // Get the validate function
 
-        // TODO: Remove cast (and allow for async validation?)
         const isValid = validate(obj) as boolean;
         AjvUtil.removeAllSchemas(ajv);
         return outputFactory

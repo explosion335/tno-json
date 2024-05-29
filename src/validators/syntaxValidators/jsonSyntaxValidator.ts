@@ -14,7 +14,7 @@ class ValidationError extends Error {
 }
 
 /**
- * Sanitize the JSON, throw an error if the key `__proto__` is in the object as '__proto__' might change the object when 
+ * Sanitize the JSON, throw an error if the key `__proto__` is in the object as `__proto__` might change the object when 
  * the object is processed/worked on.
  * @param key The key to which we are checking with.
  * @param value The value of the key
@@ -38,7 +38,7 @@ export class JsonSyntaxValidator implements SyntaxValidator {
   /**
    * Function the validates the syntax of a file.
    * @param obj The file to be validated.
-   * @param outputFactory The factory the will "mutate" the result into and object that is of the preffered type.
+   * @param outputFactory Optional factory that will "mutate" the result into an object that is of the preffered type.
    * @returns The processed result.
    */
   validateSyntax(

@@ -110,7 +110,13 @@ export class AjvValidationController implements ValidatorController {
       }
     }
 
-    return this.createResult();
+    return {
+      syntaxValid: this.isSyntaxValid,
+      schemaValid: this.isSchemaValid,
+      rulesValid: true,
+      syntaxErrors: this.syntaxErrors,
+      schemaErrors: this.schemaErrors,
+    };
   }
 
   /**
@@ -136,15 +142,5 @@ export class AjvValidationController implements ValidatorController {
     } else {
       this.syntaxErrors.push(output.errors as object); // Add all the errors
     }
-  }
-
-  private createResult() {
-    return {
-      syntaxValid: this.isSyntaxValid,
-      schemaValid: this.isSchemaValid,
-      rulesValid: true,
-      syntaxErrors: this.syntaxErrors,
-      schemaErrors: this.schemaErrors,
-    };
   }
 }

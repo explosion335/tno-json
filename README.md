@@ -27,6 +27,14 @@ Using Nodemon you can make changes to the code and Nodemon will restart the back
 4. Run the following command: `npm run start`
 5. The backend will now start using Nodemon
 
+### How to start the eValidator frontend
+1. Open a terminal
+2. Navigate to the root folder
+3. Now navigate to the `evalidator` folder
+4. Run the following command: `docker compose up`
+5. The eValidator frontend should now be starting up, this can take a few minutes
+6. If you haven't changed anything, the eValidator frontend should be running on `http://localhost:5000/`
+
 ## Details
 
 ### API
@@ -71,6 +79,7 @@ If you decide to make changes to the backend or just want to test the backend ou
         * Body should contain `file`, `schemas` and `rules`
     5. When you're done, click on the [send] button
     6. It should show the response of the backend
+* Using the eValidator frontend: To use the eValidator frontend, you have to start both the backend and the eValidator frontend. To start them you can click [here](#starting-the-application). When you have them both running, you can use the JSON schema page to send requests to the backend.
 
 
 

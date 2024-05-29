@@ -79,7 +79,7 @@ If you decide to make changes to the backend or just want to test the backend ou
         * Body should contain `file`, `schemas` and `rules`
     5. When you're done, click on the [send] button
     6. It should show the response of the backend
-* Using the eValidator frontend: To use the eValidator frontend, you have to start both the backend and the eValidator frontend. To start them you can click [here](#starting-the-application). When you have them both running, you can use the JSON schema page to send requests to the backend.
+* Using the eValidator frontend: To use the eValidator frontend, you have to start both the backend and the eValidator frontend. If you need more information on how to start them, click [here](#starting-the-application). When you have them both running, you can use the JSON schema page to send requests to the backend.
 
 
 

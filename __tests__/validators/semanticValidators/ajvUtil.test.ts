@@ -1,4 +1,4 @@
-import Ajv from "ajv";
+import Ajv, { Schema } from "ajv";
 import { AjvUtil } from "../../../src/validators/semanticValidators/ajvUtil";
 import Ajv2020 from "ajv/dist/2020";
 import Ajv2019 from "ajv/dist/2019";
@@ -300,7 +300,7 @@ describe("Ajv Util", () => {
     });
 
     test("Schema not in Ajv", () => {
-      expect(AjvUtil.getValidateFunction(ajv, createSchema())).toBeInstanceOf(
+      expect(AjvUtil.getValidateFunction(ajv, createSchema() as Schema)).toBeInstanceOf(
         Function,
       );
     });
@@ -308,7 +308,7 @@ describe("Ajv Util", () => {
     test("Schema in Ajv", () => {
       const schema = createSchema(undefined, "http://testing.org/foo");
       ajv.addSchema(schema);
-      expect(AjvUtil.getValidateFunction(ajv, schema)).toBeInstanceOf(Function);
+      expect(AjvUtil.getValidateFunction(ajv, schema as Schema)).toBeInstanceOf(Function);
     });
   });
 });

@@ -21,13 +21,13 @@ describe('POST operation test', () => {
   });
 
   test('should return 200 and validation output if all fields are valid', async () => {
-    const response = await supertest(app)
-      .post('/').send({
-        file: 'test-file',
-        schemas: ['schema1', 'schema2'],
-        rules: ['rule1', 'rule2'],
-      });
-
+    const response = await supertest(app).post('/').send({
+      file: JSON.stringify(null),
+      schemas: [JSON.stringify(true), JSON.stringify({"$id": "https://org.testing.rug"})],
+      rules: []
+    });
+    
+    console.log(response.body);
     expect(response.status).toBe(200);
     expect(response.body).toBeDefined();
     expect(response.body.syntaxValid).toBeDefined();

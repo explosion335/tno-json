@@ -12,5 +12,5 @@ export interface ValidatorController {
    * @param schemas The schemas
    * @param rules The rules
    */
-  validate(file: unknown, schemas?: unknown[], rules?: unknown[]): object;
+  validate(file: unknown, schemas?: unknown[] | null, rules?: unknown[] | null): object;
 }

@@ -1,8 +1,9 @@
-import { SchemaObject } from "ajv";
+import { Schema } from "ajv";
 import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFactoryInterface";
 import { AjvUtil } from "./ajvUtil";
 import { SemanticValidator } from "./semanticValidatorInterface";
 import { ValidationResult } from "../../models/validationResult";
+import { JsonSchemaError } from "../../models/jsonSchemaError";
 
 /**
  * Class AjvSemanticValidator
@@ -17,15 +18,16 @@ import { ValidationResult } from "../../models/validationResult";
  */
 export class AjvSemanticValidator implements SemanticValidator {
   validateSemantics(
-    obj: object,
-    semantics: SchemaObject[],
+    obj: unknown,
+    semantics: unknown[],
     outputFactory?: ValidationOutputFactory | null,
   ): ValidationResult {
     let ajv;
     try {
       if (semantics.length > 0) {
+        const rootschema = semantics[0];
         // check if there are any schemas to validate.
-        ajv = AjvUtil.getAjvInstance(semantics[0]); // Get the ajv instance
+        ajv = AjvUtil.getAjvInstance(rootschema || undefined); // Get the ajv instance
         
         if (semantics.length > 1) {
           for (let i = 1; i < semantics.length; i++) {
@@ -33,7 +35,7 @@ export class AjvSemanticValidator implements SemanticValidator {
           }
         }
 
-        const validate = AjvUtil.getValidateFunction(ajv, semantics[0]); // Get the validate function
+        const validate = AjvUtil.getValidateFunction(ajv, rootschema as Schema); // Get the validate function
 
         // TODO: Remove cast (and allow for async validation?)
         const isValid = validate(obj) as boolean;
@@ -48,9 +50,7 @@ export class AjvSemanticValidator implements SemanticValidator {
     } catch (e) {
       // Catches errors that occurs when initialising the Ajv instance
       if (ajv) AjvUtil.removeAllSchemas(ajv);
-      return outputFactory
-        ? outputFactory.convert(false, e)
-        : { isValid: false, errors: [e.message] };
+      throw new JsonSchemaError(e.message);
     }
   }
 }

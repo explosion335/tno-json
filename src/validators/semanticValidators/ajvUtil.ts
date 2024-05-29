@@ -3,7 +3,7 @@ import Ajv2019 from "ajv/dist/2019"; // 2019-09
 import Ajv, { AnySchemaObject } from "ajv"; // Draft 07
 import addFormats, { FormatName } from "ajv-formats";
 import draft6MetaSchema from "ajv/dist/refs/json-schema-draft-06.json";
-import { AnyValidateFunction } from "ajv/dist/core";
+import { AnyValidateFunction, Schema } from "ajv/dist/core";
 import ajvErrors from "ajv-errors";
 
 // Ajv config
@@ -54,13 +54,12 @@ export class AjvUtil {
    * @param rootSchema The root schema
    * @returns The required Ajv instance for the rootschema
    */
-  static getAjvInstance(rootSchema: AnySchemaObject): Ajv {
-    if (rootSchema.$schema) {
+  static getAjvInstance(rootSchema?: AnySchemaObject): Ajv {
+    if (rootSchema && rootSchema.$schema) {
       /* 
       Only cases for JSON schema 2020-12 and 2019-09,
       Draft-07 is the default because it is the fastest
       in most cases, and has Draft-06 included.
-
       */
       switch (rootSchema.$schema) {
         case v2020: {
@@ -81,10 +80,14 @@ export class AjvUtil {
    * @param ajv The Ajv instance
    * @param schema The schema to be added
    */
-  static addSchema(ajv: Ajv, schema: AnySchemaObject) {
-    const schemaId = this.getSchemaId(schema);
-    if (schemaId && !ajv.getSchema(schemaId)) {
-      ajv.addSchema(schema); // Only add the schema if it isn't already included
+  static addSchema(ajv: Ajv, schema: unknown) {
+    if(schema instanceof Object) {
+      const schemaId = this.getSchemaId(schema);
+      if (schemaId && !ajv.getSchema(schemaId)) {
+        ajv.addSchema(schema); // Only add the schema if it isn't already included
+      }
+    } else {
+      ajv.addSchema(schema as Schema);
     }
   }
 
@@ -122,12 +125,14 @@ export class AjvUtil {
    */
   static getValidateFunction(
     ajv: Ajv,
-    rootSchema: AnySchemaObject,
+    rootSchema: Schema,
   ): AnyValidateFunction<unknown> {
-    const rootId = this.getSchemaId(rootSchema);
-    if (rootId) {
-      const validateFunction = ajv.getSchema(rootId);
-      if (validateFunction) return validateFunction; // Ajv instance contains rootschema
+    if(rootSchema instanceof Object) {
+      const rootId = this.getSchemaId(rootSchema);
+      if (rootId) {
+        const validateFunction = ajv.getSchema(rootId);
+        if (validateFunction) return validateFunction; // Ajv instance contains rootschema
+      }
     }
     return ajv.compile(rootSchema); // Ajv instance does not contain rootschema
   }

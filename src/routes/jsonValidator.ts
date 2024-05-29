@@ -13,7 +13,7 @@ router.post(
   [
     check("file").exists(),
     check("schemas").isArray().exists(),
-    check("rules").isArray(), // `rules` are not mandatory
+    check("rules").exists(), // `rules` are not mandatory
   ],
   async (req: Request, res: Response) => {
     // Extracts errors from the request

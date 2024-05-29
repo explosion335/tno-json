@@ -57,6 +57,15 @@ describe("JSON syntax validator", () => {
       setup().validateSyntax(validString, mockOutputFactory);
       expect(mockOutputFactory.convert).toHaveBeenCalled();
     });
+
+    test("Test with `__proto__` in one of the keys", () => {
+      expect(
+        setup().validateSyntax("{\"__proto__\": {\"testing\": true}}")
+      ).toMatchObject({
+        isValid: false,
+        errors: [{ message: "The key `__proto__` is not allowed in this JSON object"}]
+      });
+    })
   });
 
   describe("Invalid JSON syntax tests", () => {
@@ -71,17 +80,17 @@ describe("JSON syntax validator", () => {
       test(obj.desc + ", undefined output factory", () => {
         expect(setup().validateSyntax(obj.str, undefined)).toMatchObject({
           isValid: false,
-          errors: [getSyntaxError(obj.str).message],
+          errors: [{ message: getSyntaxError(obj.str).message }],
         });
       });
       test(obj.desc + ", null pointer as output factory", () => {
         expect(setup().validateSyntax(obj.str, null)).toMatchObject({
           isValid: false,
-          errors: [getSyntaxError(obj.str).message],
+          errors: [{ message: getSyntaxError(obj.str).message }],
         });
       });
 
-      test("Test to see that conver is called", () => {
+      test("Test to see that convert is called", () => {
         setup().validateSyntax(validString, mockOutputFactory);
         expect(mockOutputFactory.convert).toHaveBeenCalled();
       });

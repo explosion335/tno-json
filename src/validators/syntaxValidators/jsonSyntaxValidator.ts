@@ -15,7 +15,7 @@ class ValidationError extends Error {
 
 // Sanitize the JSON, throw an error if the key `__proto__` is in the object
 const cleaner = (key: string, value: unknown): unknown => {
-  if (key === "__proto__") {
+  if (key == "__proto__") {
     const error = new ValidationError("The key `__proto__` is not allowed in this JSON object", 400);
     throw error;
   }

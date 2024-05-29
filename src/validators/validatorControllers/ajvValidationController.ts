@@ -4,11 +4,16 @@ import { JsonSyntaxValidator } from "../syntaxValidators/jsonSyntaxValidator";
 import { ValidationResultsModel } from "../../models/validationResultsModel";
 import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOutputFactory";
 import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
+import { Schema } from "ajv";
+import { InvalidRequestModel } from "../../models/invalidRequestModel";
+import { JsonSchemaError } from "../../models/jsonSchemaError";
+
 
 const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
 const semanticOutputFactory = new AjvValidatorOutputFactory();
 const syntaxValidator = new JsonSyntaxValidator();
 const semanticValidator = new AjvSemanticValidator();
+
 
 /**
  * Class AjvValidationController
@@ -17,7 +22,7 @@ const semanticValidator = new AjvSemanticValidator();
  * validates the syntax of each stringified object, but does not validate any rules
  */
 export class AjvValidationController implements ValidatorController {
-  private schemas: object[];
+  private schemas: Schema[];
   private isSyntaxValid: boolean;
   private isSchemaValid: boolean;
   private syntaxErrors: object[];
@@ -29,27 +34,41 @@ export class AjvValidationController implements ValidatorController {
     this.isSyntaxValid = true;
     this.isSchemaValid = true;
     this.syntaxErrors = [];
+    this.schemaErrors = [];
     this.statusCode = 200; // Default status code
   }
 
   validate(
     file: string,
     schemas: string[],
-    rules?: string[],
-  ): ValidationResultsModel {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    rules: string[] | null,
+  ): ValidationResultsModel | InvalidRequestModel {
     try {
-      const fileObj = this.parseStringIfValid(file) as object;
-      schemas.forEach((schema) => {
-        // Parse each schema
-        const output = this.parseStringIfValid(schema);
-        if (output) this.schemas.push(output);
-      });
-      if (rules) {
-        // Parse each rule
-        rules.forEach((rule) => {
-          this.parseStringIfValid(rule);
-        });
+      for(let i = 0; i < schemas.length; i++) {
+        // Schemas can be either true, false or an object
+        const schema = this.parseStringIfValid(schemas[i]) as Schema;
+        if((schema instanceof Object || typeof schema == "boolean") && !(schema instanceof Array)) {
+          this.schemas.push(schema);
+        } else {
+          this.statusCode = 400;
+          const returnObject = {
+            status: 400,
+            field: "schemas",
+            index: i
+          } as InvalidRequestModel
+          if(!this.isSyntaxValid) {
+            // Syntax error
+            returnObject.error = this.syntaxErrors[0];
+            returnObject.message = "Syntax error";
+          } else {
+            returnObject.message = "Wrong type passed as schema: A JSON schema should be an object or boolean, not " + typeof schema;
+          }
+          return returnObject;
+        }
       }
+
+      const fileObj = this.parseStringIfValid(file);
 
       if (this.isSyntaxValid) {
         // Only continue if there are no syntax errors
@@ -64,19 +83,34 @@ export class AjvValidationController implements ValidatorController {
         }
       } else {
         this.statusCode = 400; // Set status code to 400 for syntax validation errors
+        return {
+          status: 400,
+          field: "file",
+          error: this.syntaxErrors[0]
+        } as InvalidRequestModel
       }
     } catch (e) {
-      console.log(e);
-      this.statusCode = 500; // Set status code to 500 for unexpected errors
+      if(e instanceof JsonSchemaError) {
+        this.statusCode = 400;
+        return {
+          status: 400,
+          message: e.message,
+          field: "schemas"
+        } as InvalidRequestModel;
+      } else {
+        console.log(e);
+      }
     }
 
-    return {
-      syntaxValid: this.isSyntaxValid,
-      schemaValid: this.isSchemaValid,
-      rulesValid: true,
-      syntaxErrors: this.syntaxErrors,
-      schemaErrors: this.schemaErrors,
-    };
+    return this.createResult();
+  }
+
+  /**
+   * Get the status code for the current validation results
+   * @returns The status code
+   */
+  getStatusCode(): number {
+    return this.statusCode;
   }
 
   /**
@@ -96,11 +130,13 @@ export class AjvValidationController implements ValidatorController {
     }
   }
 
-  /**
-   * Get the status code for the current validation results
-   * @returns The status code
-   */
-  getStatusCode(): number {
-    return this.statusCode;
+  private createResult() {
+    return {
+      syntaxValid: this.isSyntaxValid,
+      schemaValid: this.isSchemaValid,
+      rulesValid: true,
+      syntaxErrors: this.syntaxErrors,
+      schemaErrors: this.schemaErrors,
+    };
   }
 }

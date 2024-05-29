@@ -8,7 +8,6 @@ from tempfile import NamedTemporaryFile
 from xml.dom import minidom
 
 import requests
-from jsonschema.validators import Draft202012Validator
 from pyshacl import validate as validate_shacl
 
 logger = logging.getLogger("evalidator")
@@ -69,9 +68,9 @@ def validate_json_with_schema(json_instance: str, json_schema: str):
     )
 
     if response.status_code  == 200:
-        return True, json.loads(response)
+        return True, response.json()
     else:
-        return False, json.loads(response)
+        return False, response.json()
 
 
 def validate_csv_with_schema(csv: str, csv_schema: str):

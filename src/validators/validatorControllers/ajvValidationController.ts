@@ -90,12 +90,13 @@ export class AjvValidationController implements ValidatorController {
           this.schemaErrors = output.errors;
         }
       } else {
-        this.statusCode = 400; // Set status code to 400 for syntax validation errors
+        this.statusCode = 200;
         return {
-          status: 400,
-          field: "file",
-          error: this.syntaxErrors[0]
-        } as InvalidRequestModel
+          syntaxValid: this.isSyntaxValid,
+          schemaValid: this.isSchemaValid,
+          rulesValid: true,
+          syntaxErrors: this.syntaxErrors,
+        };
       }
     } catch (e) {
       if(e instanceof JsonSchemaError) {
@@ -104,7 +105,7 @@ export class AjvValidationController implements ValidatorController {
           status: 400,
           message: e.message,
           field: "schemas"
-        } as InvalidRequestModel;
+        };
       } else {
         console.log(e);
       }

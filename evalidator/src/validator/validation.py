@@ -59,7 +59,6 @@ def validate_json_with_schema(json_instance: str, json_schema: str):
         "rules": None,
     }
 
-    
     response = requests.post(
         url = getenv('APP_JSON_VALIDATOR_ENDPOINT'),
         json = body,

@@ -60,6 +60,7 @@ paths:
                     description: Returns whether the file was semantically valid with all the business rules
                   syntaxErrors:
                     type: array
+                    nullable: true
                     description: Array containing all the syntax errors in the passed files / objects
                     items:
                       type: object
@@ -67,10 +68,16 @@ paths:
                   schemaErrors:
                     type: array
                     description: Array containing all the schema errors of the passed file
+                    nullable: true
                     items:
                       type: object
                       description: Object containing the error details about a schema error. How this object looks like depends on the implementation
-                  
+                  rulesErrors:
+                    type: array
+                    description: Array containing all the schema errors of the passed file
+                    nullable: true
+                    items:
+                      type: object
                     
         '400':
           description: Bad request
@@ -79,45 +86,25 @@ paths:
               schema:
                 type: object
                 required: 
-                  - syntaxValid
-                  - schemaValid
+                  - status
+                  - message
                 properties:
-                  syntaxValid:
-                    type: boolean
-                    description: Returns whether all the passed files / objects are syntax valid
-                    default: false
-                  schemaValid:
-                    type: boolean
-                    description: Returns whether the file was schema valid against the passed schemas
-                    default: true
-                  rulesValid:
-                    type: boolean
-                    description: Returns whether the file was semantically valid with all the business rules
-                    default: true
-                  syntaxErrors:
-                    type: array
-                    description: Array containing all the syntax errors in the passed files / objects
-                    items:
-                      type: object
-                      description: Object containing the error details about a syntax error. How this object looks like depends on the implementation
-        #   description: Internal server error
-        #   content:
-        #     application/json:
-        #       schema:
-        #         type: object
-        #         properties:
-        #           error:
-        #             type: string
-        #             description: Internal server error
-        #             example: Internal server error
-        # '504':
-        #   description: Gateway Timeout
-        #   content:
-        #     application/json:
-        #       schema:
-        #         type: object
-        #         properties:
-        #           error:
-        #             type: string
-        #             description: The server timed out waiting for the request (60s)
-        #             example: Gateway Timeout
+                  status: 
+                    type: number
+                    default: 400
+                    description: Status code of the response
+                  message:
+                    type: string
+                    description: Message explaining what was wrong about the request
+                  error:
+                    type: object
+                    nullable: true
+                    description: The error that occurred when validating the request
+                  index:
+                    type: number
+                    nullable: true
+                    description: The index of the schema or rule that did not pass the validation tests
+                  field:
+                    type: string
+                    nullable: true
+                    description: The name of the field which didn't pass the validation tests

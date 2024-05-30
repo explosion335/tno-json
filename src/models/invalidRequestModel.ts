@@ -3,7 +3,7 @@
  */
 export interface InvalidRequestModel {
   status: number,
-  message?: string,
+  message: string,
   error?: object
   index?: number,
   field?: string

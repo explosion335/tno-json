@@ -277,7 +277,25 @@ describe("Ajv Util", () => {
   });
 
   describe("Remove all schemas function", () => {
-    test.todo("Remove all schemas and test whether the number of schemas has changed");
+    let ajv: Ajv;
+    beforeEach(() => {
+      ajv = new Ajv();
+    });
+
+    test("Adding 1 schema and removing all schemas", () => {
+      ajv.addSchema(createSchema(undefined, "https://org.testing.nl/test1"));
+      const numSchemasBefore = getNumOfSchemas(ajv);
+      AjvUtil.removeAllSchemas(ajv);
+      expect(getNumOfSchemas(ajv)).toBeLessThan(numSchemasBefore);
+    });
+
+    test("Adding 2 schemas and removing all schemas", () => {
+      ajv.addSchema(createSchema(undefined, "https://org.testing.nl/test1"));
+      ajv.addSchema(createSchema(undefined, "https://org.testing.nl/test2"));
+      const numSchemasBefore = getNumOfSchemas(ajv);
+      AjvUtil.removeAllSchemas(ajv);
+      expect(getNumOfSchemas(ajv)).toBeLessThan(numSchemasBefore);
+    });
   })
 
   describe("Schema $id getter", () => {

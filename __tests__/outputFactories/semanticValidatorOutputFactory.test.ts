@@ -36,6 +36,4 @@ describe("semantic validator output factory", () => {
   test("Invalid validation, empty errors array test", () => {
     expect(setup().convert(false, [])).toMatchObject(invalidValidation);
   });
-
-  test.todo("Maybe add some tests with actual Ajv errors?");
 });

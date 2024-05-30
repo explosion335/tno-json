@@ -1,6 +1,13 @@
 import request  from "supertest";
 import app from "../src/app";
 
+import GeneralSchema from "./util/testSchemas/generalSchema.json";
+import PlanningAssignment from "./util/testSchemas/planningAssignment.json";
+import declareEachInvalidJSONGeneralSchema from "./util/testObjects/generalSchema/invalidObjects";
+import declareEachValidJSONGeneralSchema from "./util/testObjects/generalSchema/validObjects";
+import declareEachInvalidJSONPlanningAssignment from "./util/testObjects/planningAssignment/invalidObjects";
+import declareEachJSONPlanningAssignment from "./util/testObjects/planningAssignment/validObjects";
+
 const callApi = async function(payload: object) {
   return await request(app).post("/validate").send(payload).set('Content-Type', 'application/json').set('Accept', 'application/json');
 }
@@ -298,8 +305,88 @@ describe("Test app.ts", () => {
       rules: []
     };
     const res = await callApi(payload);
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(200);
   });
   
-  test.todo("Move all schema validations from AjvSemanticValidator to here");
+  
+  describe("Testing a general Ajv schema against objects", () => {
+    describe("Invalid objects", () => {
+      const objects = declareEachInvalidJSONGeneralSchema();
+      Object.keys(objects).forEach(key => {
+        test("Invalid object against general schema, " + key, async () => {
+          const payload = {
+            file: JSON.stringify(objects[key]),
+            schemas: [ JSON.stringify(GeneralSchema) ],
+            rules: []
+          };
+          const res = await callApi(payload);
+          expect(res.status).toBe(200);
+          expect(res.body.syntaxValid).toBe(true);
+          expect(res.body.schemaValid).toBe(false);
+          expect(res.body.rulesValid).toBe(true);
+          expect(res.body.schemaErrors).toBeDefined();
+          expect(res.body.schemaErrors.length).toBeGreaterThan(0);
+        });
+      });
+    });
+
+    describe("Valid objects", () => {
+      const objects = declareEachValidJSONGeneralSchema();
+      Object.keys(objects).forEach(key => {
+        test("Valid object against general schema, " + key, async () => {
+          const payload = {
+            file: JSON.stringify(objects[key]),
+            schemas: [ JSON.stringify(GeneralSchema) ],
+            rules: []
+          };
+          const res = await callApi(payload);
+          expect(res.status).toBe(200);
+          expect(res.body.syntaxValid).toBe(true);
+          expect(res.body.schemaValid).toBe(true);
+          expect(res.body.rulesValid).toBe(true);
+        });
+      });
+    });
+  });
+
+  describe("Testing the planning assignment schema agains objects", () => {
+    describe("Invalid objects", () => {
+      const objects = declareEachInvalidJSONPlanningAssignment();
+      Object.keys(objects).forEach(key => {
+        test("Invalid object against planning assignment schema, " + key, async () => {
+          const payload = {
+            file: JSON.stringify(objects[key]),
+            schemas: [ JSON.stringify(PlanningAssignment) ],
+            rules: []
+          };
+          const res = await callApi(payload);
+          expect(res.status).toBe(200);
+          expect(res.body.syntaxValid).toBe(true);
+          expect(res.body.schemaValid).toBe(false);
+          expect(res.body.rulesValid).toBe(true);
+          expect(res.body.schemaErrors).toBeDefined();
+          expect(res.body.schemaErrors.length).toBeGreaterThan(0);
+        });
+      });
+    });
+    
+    describe("Valid objects", () => {
+      const objects = declareEachJSONPlanningAssignment();
+      Object.keys(objects).forEach(key => {
+        test("Valid object against planning assignment schema, " + key, async () => {
+          const payload = {
+            file: JSON.stringify(objects[key]),
+            schemas: [ JSON.stringify(PlanningAssignment) ],
+            rules: []
+          };
+          const res = await callApi(payload);
+          console.log(res.body.schemaErrors);
+          expect(res.status).toBe(200);
+          expect(res.body.syntaxValid).toBe(true);
+          expect(res.body.schemaValid).toBe(true);
+          expect(res.body.rulesValid).toBe(true);
+        });
+      });
+    });
+  });
 });

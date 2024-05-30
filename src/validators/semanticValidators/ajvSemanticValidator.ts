@@ -3,7 +3,6 @@ import { ValidationOutputFactory } from "../../outputFactories/validatorOutputFa
 import { AjvUtil } from "./ajvUtil";
 import { SemanticValidator } from "./semanticValidatorInterface";
 import { ValidationResult } from "../../models/validationResult";
-import { JsonSchemaError } from "../../models/jsonSchemaError";
 
 /**
  * Class AjvSemanticValidator
@@ -53,10 +52,9 @@ export class AjvSemanticValidator implements SemanticValidator {
       return outputFactory
       ? outputFactory.convert(true, null)
       : { isValid: true };
-    } catch (e) {
-      // Catches errors that occurs when initialising the Ajv instance
+    } finally {
+      // Make sure to remove the schemas in Ajv at all times
       if (ajv) AjvUtil.removeAllSchemas(ajv);
-      throw new JsonSchemaError(e.message);
     }
   }
 }

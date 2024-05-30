@@ -6,7 +6,6 @@ import { AjvValidatorOutputFactory } from "../../outputFactories/ajvValidatorOut
 import { SyntaxValidatorOutputFactory } from "../../outputFactories/syntaxValidatorOutputFactory";
 import { Schema } from "ajv";
 import { InvalidRequestModel } from "../../models/invalidRequestModel";
-import { JsonSchemaError } from "../../models/jsonSchemaError";
 
 
 const syntaxOutputFactory = new SyntaxValidatorOutputFactory();
@@ -70,7 +69,7 @@ export class AjvValidationController implements ValidatorController {
             returnObject.error = this.syntaxErrors[0];
             returnObject.message = "Syntax error";
           } else {
-            returnObject.message = "Wrong type passed as schema: A JSON schema should be an object or boolean, not " + typeof schema;
+            returnObject.message = "Wrong type passed as schema: A JSON schema should be an object or boolean";
           }
           return returnObject;
         }
@@ -99,16 +98,11 @@ export class AjvValidationController implements ValidatorController {
         };
       }
     } catch (e) {
-      if(e instanceof JsonSchemaError) {
-        this.statusCode = 400;
-        return {
-          status: 400,
-          message: e.message,
-          field: "schemas"
-        };
-      } else {
-        console.log(e);
-      }
+      this.statusCode = 400;
+      return {
+        status: 400,
+        message: e.message,
+      };
     }
 
     return {

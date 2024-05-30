@@ -4,5 +4,4 @@
 export interface ValidationResult {
   isValid: boolean;
   errors?: object[] | null;
-  statusCode?: number;
 }

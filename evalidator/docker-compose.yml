@@ -8,9 +8,10 @@ services:
       - FLASK_ENV=development # or use 'production'
       - APP_SECRET_KEY=d^6oMfgaRN!C30La
       - APP_XML_VALIDATOR_ENDPOINT=https://validator.semantic-treehouse.nl/validation-request
-      - APP_JSON_VALIDATOR_ENDPOINT=http://localhost:3000/validate
+      - APP_JSON_VALIDATOR_ENDPOINT=http://host.docker.internal:3000/validate
     ports:
       - "5000:5000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./src/:/app/src/
-    network_mode: "host"

@@ -3,6 +3,7 @@ import { ValidationOutputFactory } from "../../../src/outputFactories/validatorO
 import { ValidationResult } from "../../../src/models/validationResult";
 import { createSchema } from "../../util/createAjvSchema";
 import { SchemaObject } from "ajv";
+import { AjvValidatorOutputFactory } from "../../../src/outputFactories/ajvValidatorOutputFactory";
 
 const setup = function () {
   return new AjvSemanticValidator();

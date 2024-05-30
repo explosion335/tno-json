@@ -9,6 +9,7 @@ import declareEachJSONPlanningAssignment from "../../util/testObjects/planningAs
 import { ValidationResult } from "../../../src/models/validationResult";
 import { createSchema } from "../../util/createAjvSchema";
 import { SchemaObject } from "ajv";
+import { AjvValidatorOutputFactory } from "../../../src/outputFactories/ajvValidatorOutputFactory";
 
 const setup = function () {
   return new AjvSemanticValidator();
@@ -57,9 +58,11 @@ describe("Ajv semantic validator tests", () => {
   describe("Testing a general Ajv schema against objects", () => {
     describe("Invalid objects", () => {
       const objects = declareEachInvalidJSONGeneralSchema();
-      Object.keys(objects).forEach(key => {
+      Object.keys(objects).forEach((key) => {
         test("Invalid object against general schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [GeneralSchema] as SchemaObject[]);
+          const result = setup().validateSemantics(objects[key], [
+            GeneralSchema,
+          ] as SchemaObject[]);
           expect(result).toBeDefined();
           expect(result.isValid).toEqual(false);
           expect(result.errors).toBeDefined();
@@ -70,9 +73,11 @@ describe("Ajv semantic validator tests", () => {
 
     describe("Valid objects", () => {
       const objects = declareEachValidJSONGeneralSchema();
-      Object.keys(objects).forEach(key => {
+      Object.keys(objects).forEach((key) => {
         test("Valid object against general schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [GeneralSchema] as SchemaObject[]);
+          const result = setup().validateSemantics(objects[key], [
+            GeneralSchema,
+          ] as SchemaObject[]);
           expect(result).toBeDefined();
           expect(result.isValid).toEqual(true);
           expect(result.errors).toBeNull();
@@ -84,23 +89,30 @@ describe("Ajv semantic validator tests", () => {
   describe("Testing the planning assignment schema agains objects", () => {
     describe("Invalid objects", () => {
       const objects = declareEachInvalidJSONPlanningAssignment();
-      Object.keys(objects).forEach(key => {
-        test("Invalid object against planning assignment schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [PlanningAssignment] as SchemaObject[]);
-          console.log(result.errors);
-          expect(result).toBeDefined();
-          expect(result.isValid).toEqual(false);
-          expect(result.errors).toBeDefined();
-          expect(result.errors?.length).toBeGreaterThanOrEqual(1);
-        });
+      Object.keys(objects).forEach((key) => {
+        test(
+          "Invalid object against planning assignment schema, " + key,
+          () => {
+            const result = setup().validateSemantics(objects[key], [
+              PlanningAssignment,
+            ] as SchemaObject[]);
+            console.log(result.errors);
+            expect(result).toBeDefined();
+            expect(result.isValid).toEqual(false);
+            expect(result.errors).toBeDefined();
+            expect(result.errors?.length).toBeGreaterThanOrEqual(1);
+          },
+        );
       });
     });
-    
+
     describe("Valid objects", () => {
       const objects = declareEachJSONPlanningAssignment();
-      Object.keys(objects).forEach(key => {
+      Object.keys(objects).forEach((key) => {
         test("Valid object against planning assignment schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [PlanningAssignment] as SchemaObject[]);
+          const result = setup().validateSemantics(objects[key], [
+            PlanningAssignment,
+          ] as SchemaObject[]);
           expect(result).toBeDefined();
           expect(result.isValid).toEqual(true);
           expect(result.errors).toBeNull();
@@ -112,9 +124,47 @@ describe("Ajv semantic validator tests", () => {
   describe("Testing the planning assignment schema agains objects", () => {
     describe("Invalid objects", () => {
       const objects = declareEachInvalidJSONPlanningAssignment();
-      Object.keys(objects).forEach(key => {
-        test("Invalid object against planning assignment schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [PlanningAssignment] as SchemaObject[]);
+      Object.keys(objects).forEach((key) => {
+        test(
+          "Invalid object against planning assignment schema, " + key,
+          () => {
+            const result = setup().validateSemantics(objects[key], [
+              PlanningAssignment,
+            ] as SchemaObject[]);
+            expect(result).toBeDefined();
+            expect(result.isValid).toEqual(false);
+            expect(result.errors).toBeDefined();
+            expect(result.errors?.length).toBeGreaterThanOrEqual(1);
+          },
+        );
+      });
+    });
+
+    describe("Valid objects", () => {
+      const objects = declareEachJSONPlanningAssignment();
+      Object.keys(objects).forEach((key) => {
+        test("Valid object against planning assignment schema, " + key, () => {
+          const result = setup().validateSemantics(objects[key], [
+            PlanningAssignment,
+          ] as SchemaObject[]);
+          expect(result).toBeDefined();
+          expect(result.isValid).toEqual(true);
+          expect(result.errors).toBeNull();
+        });
+      });
+    });
+  });
+
+  describe("Testing a general Ajv schema against objects with actual outputFactories", () => {
+    describe("Invalid objects", () => {
+      const objects = declareEachInvalidJSONGeneralSchema();
+      Object.keys(objects).forEach((key) => {
+        test("Invalid object against general schema, " + key, () => {
+          const result = setup().validateSemantics(
+            objects[key],
+            [GeneralSchema] as SchemaObject[],
+            new AjvValidatorOutputFactory(),
+          );
           expect(result).toBeDefined();
           expect(result.isValid).toEqual(false);
           expect(result.errors).toBeDefined();
@@ -122,12 +172,16 @@ describe("Ajv semantic validator tests", () => {
         });
       });
     });
-    
+
     describe("Valid objects", () => {
-      const objects = declareEachJSONPlanningAssignment();
-      Object.keys(objects).forEach(key => {
-        test("Valid object against planning assignment schema, " + key, () => {
-          const result = setup().validateSemantics(objects[key], [PlanningAssignment] as SchemaObject[]);
+      const objects = declareEachValidJSONGeneralSchema();
+      Object.keys(objects).forEach((key) => {
+        test("Valid object against general schema, " + key, () => {
+          const result = setup().validateSemantics(
+            objects[key],
+            [GeneralSchema] as SchemaObject[],
+            new AjvValidatorOutputFactory(),
+          );
           expect(result).toBeDefined();
           expect(result.isValid).toEqual(true);
           expect(result.errors).toBeNull();

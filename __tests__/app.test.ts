@@ -380,7 +380,6 @@ describe("Test app.ts", () => {
             rules: []
           };
           const res = await callApi(payload);
-          console.log(res.body.schemaErrors);
           expect(res.status).toBe(200);
           expect(res.body.syntaxValid).toBe(true);
           expect(res.body.schemaValid).toBe(true);

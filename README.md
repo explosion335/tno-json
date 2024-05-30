@@ -29,7 +29,7 @@ Using Nodemon you can make changes to the code and Nodemon will restart the back
 
 ### How to start the eValidator frontend
 Note: Before you start the eValidator, please make sure the "Enable host networking" feature of Docker is enabled. It is located
-in the Docker desktop app, in the Setting menu, under the "Features in development" tab.
+in the Docker desktop app, in the Settings menu, under the "Features in development" tab.
 1. Open a terminal
 2. Navigate to the root folder
 3. Now navigate to the `evalidator` folder

@@ -85,7 +85,7 @@ If you decide to make changes to the backend or just want to test the backend ou
 * Using the eValidator frontend: To use the eValidator frontend, you have to start both the backend and the eValidator frontend. If you need more information on how to start them, click [here](#starting-the-application). When you have them both running, you can use the JSON schema page to send requests to the backend.
 
 ## Contributors
-Rik Huls
+**Rik Huls** \n
 Robert Selaru
 Hugo Hoezen
 Sheung Yin Jonathan Yeung

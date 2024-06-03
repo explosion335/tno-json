@@ -58,6 +58,11 @@ Here, `stringifiedJsonObject` is an stringified object according to the [JSON st
 ### Security
 In order to not allow third parties to inject anything malicious, all passed objects are not allowed to have the key `__proto__` ([source](https://stackoverflow.com/questions/63926663/how-should-untrusted-json-be-sanitized-before-using-json-parse)).
 
+### Ajv and Packages
+The backend uses [Ajv](https://ajv.js.org) for validating JSON schemas against an JSON object. To improve the validation process and results, it has included the following packages:
+* [Ajv-errors](https://ajv.js.org/packages/ajv-errors.html)
+* [Ajv-formats](https://ajv.js.org/packages/ajv-formats.html)
+
 ### Testing the backend
 If you decide to make changes to the backend or just want to test the backend out without integrating it with your application, there are multiple ways to do this.
 
